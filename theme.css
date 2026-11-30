@@ -47,3 +47,13 @@ html[lang="ar"] .eyebrow,html[lang="ar"] .sec-eye{font-size:.85rem}
 [dir="rtl"] .md-toast{left:50%}
 [dir="rtl"] code,[dir="rtl"] .preview,[dir="rtl"] pre{direction:ltr;text-align:left}
 [dir="rtl"] input[type=email],[dir="rtl"] input[type=url],[dir="rtl"] input[type=number],[dir="rtl"] input[type=date]{direction:ltr;text-align:right}
+
+/* ADGO colour language, badges, logo */
+:root{--c-assess:#6ea8fe;--c-design:#e5b04a;--c-govern:#3ecf9a;--c-optimise:#b79cf5;--c-enable:#38cfc0}
+.md-badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 0}
+.md-ph,.md-v{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:99px;font:600 .72rem 'Segoe UI',system-ui,sans-serif;border:1px solid var(--border);background:var(--surface);color:var(--text);text-decoration:none}
+.md-ph{border-color:var(--ph)}.md-ph i{width:9px;height:9px;border-radius:50%;background:var(--ph)}
+.md-v{color:var(--muted)}.md-v::before{content:"";width:9px;height:9px;border-radius:2px;background:#0b7a4b}
+.md-logo{display:inline-flex;vertical-align:middle;margin-inline-end:4px}.md-logo svg,.md-logo-lg svg{display:block;border-radius:7px}
+.md-logo-lg{display:inline-flex}
+html[lang="ar"] .md-ph,html[lang="ar"] .md-v{letter-spacing:0}

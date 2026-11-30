@@ -163,6 +163,7 @@
     function sync(){b.textContent=document.documentElement.getAttribute("data-theme")==="light"?"🌙":"☀️"}
     b.onclick=function(){var n=document.documentElement.getAttribute("data-theme")==="light"?"dark":"light";document.documentElement.setAttribute("data-theme",n);set("theme",n);sync()};sync();document.body.appendChild(b)}
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", themeBtn); else themeBtn();
+  if (!window.MDB) { var br = document.createElement("script"); br.src = "md-brand.js"; document.head.appendChild(br); }
   if (!document.body.hasAttribute("data-i18n-off")) { var i18 = document.createElement("script"); i18.src = "md-i18n.js"; document.head.appendChild(i18); }
   MD.track("pageview-" + (location.pathname.split("/").pop() || "index"));
 })();

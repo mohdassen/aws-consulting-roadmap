@@ -143,7 +143,7 @@ function render(){
   var live=cards.filter(function(c){return c.status==="live"}).length;
   document.getElementById("count").textContent=live+" live · "+(cards.length-live)+" coming soon";
   document.getElementById("grid").innerHTML=cards.map(function(c){var tag=c.status==="live"?"a":"div";
-    return '<'+tag+(c.status==="live"?' href="'+c.url+'"':'')+' class="tc '+c.status+'">'+(c.isNew?'<span class="badge">NEW</span>':'')+'<div class="ic">'+c.icon+'</div><div class="ty">'+c.type+'</div><h3>'+c.title+'</h3><p>'+c.desc+'</p><div class="tags">'+c.tags.map(function(t){return '<span class="tag">'+t+'</span>'}).join("")+'</div><div class="go">'+(c.status==="live"?"Open tool →":"Coming soon")+'</div></'+tag+'>'}).join("")||'<p class="sec-s">No resources in this category yet.</p>';
+    var ph=window.MDB&&MDB.phaseOf(c.url);return '<'+tag+(c.status==="live"?' href="'+c.url+'"':'')+' class="tc '+c.status+'"'+(ph?' style="--ph:'+ph.color+'"':'')+'>'+(c.isNew?'<span class="badge">NEW</span>':'')+'<div class="ic">'+c.icon+'</div><div class="ty">'+c.type+'</div>'+(ph?'<div class="phs"><i></i><span>'+ph.name+'</span></div>':'')+'<h3>'+c.title+'</h3><p>'+c.desc+'</p><div class="tags">'+c.tags.map(function(t){return '<span class="tag">'+t+'</span>'}).join("")+'</div><div class="go">'+(c.status==="live"?"Open tool →":"Coming soon")+'</div></'+tag+'>'}).join("")||'<p class="sec-s">No resources in this category yet.</p>';
 }
 document.getElementById("filters").addEventListener("click",function(e){var b=e.target.closest("[data-f]");if(!b)return;filter=b.dataset.f;[].forEach.call(document.querySelectorAll(".f"),function(x){x.classList.toggle("on",x===b)});render()});
 render();
@@ -161,6 +161,7 @@ window.addEventListener("load",function(){
    else{st.textContent="Could not send. Please email "+C.owner.email+" directly.";st.className="hf-status err"}})})});
 document.getElementById("foot").innerHTML='© '+new Date().getFullYear()+' <span>'+C.owner.name+'</span> · '+C.owner.title+' · Riyadh, Saudi Arabia';
 </script>
+<script src="md-brand.js" defer></script>
 <script src="md-core.js" defer></script>
 </body>
 </html>

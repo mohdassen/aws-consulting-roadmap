@@ -64,3 +64,6 @@ a.tc:hover{transform:translateY(-3px);border-color:var(--gold)}
 .hform input:focus,.hform select:focus,.hform textarea:focus{border-color:var(--gold)}.hform textarea{min-height:96px;resize:vertical}
 .hf-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.hf-grid{grid-template-columns:1fr}}
 .hform .btn-x{align-self:flex-start}.hf-status{font-size:.86rem;color:var(--muted2);min-height:1.2em}.hf-status.ok{color:var(--green)}.hf-status.err{color:var(--red)}
+
+.tc{border-top:3px solid var(--ph,transparent)}.phs{display:flex;align-items:center;gap:6px;font-size:.7rem;color:var(--muted);margin:2px 0 6px}.phs i{width:8px;height:8px;border-radius:50%;background:var(--ph)}
+.md-logo-lg{display:inline-flex}.md-logo-lg svg{width:32px;height:32px;border-radius:8px}

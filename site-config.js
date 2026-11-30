@@ -418,7 +418,7 @@ window.SITE_CONFIG = {
     },
     {
       id:     "framework",
-      title:  "ADGO Cloud Value Framework",
+      title:  "Dassen ADGO Framework",
       desc:   "Assess, Design, Govern, Optimise: a four-phase framework linking every free tool to the deliverables it produces.",
       icon:   "🧭",
       color:  "blue",

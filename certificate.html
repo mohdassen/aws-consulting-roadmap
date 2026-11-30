@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="theme-init.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning Roadmap Certificate — Mohammad Dassen</title>
+<meta name="description" content="Record the phases of the AWS mastery roadmap you have completed and generate a shareable, self-attested progress certificate.">
+<meta name="keywords" content="AWS learning certificate, progress, roadmap">
+<meta name="author" content="Mohammad Dassen">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mohdassen.github.io/aws-consulting-roadmap/certificate.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohdassen.github.io/aws-consulting-roadmap/certificate.html">
+<meta property="og:title" content="Learning Roadmap Certificate">
+<meta property="og:description" content="Record the phases of the AWS mastery roadmap you have completed and generate a shareable, self-attested progress certificate.">
+<meta property="og:image" content="https://mohdassen.github.io/aws-consulting-roadmap/og-preview.png">
+<meta property="og:site_name" content="Mohammad Dassen — AWS Cloud Architect">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Learning Roadmap Certificate">
+<meta name="twitter:description" content="Record the phases of the AWS mastery roadmap you have completed and generate a shareable, self-attested progress certificate.">
+<meta name="twitter:image" content="https://mohdassen.github.io/aws-consulting-roadmap/og-preview.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "Learning Roadmap Certificate",
+ "description": "Record the phases of the AWS mastery roadmap you have completed and generate a shareable, self-attested progress certificate.",
+ "url": "https://mohdassen.github.io/aws-consulting-roadmap/certificate.html",
+ "author": {
+  "@type": "Person",
+  "name": "Mohammad Dassen",
+  "jobTitle": "AWS Cloud Architect & Strategic Consultant",
+  "address": {
+   "@type": "PostalAddress",
+   "addressLocality": "Riyadh",
+   "addressCountry": "SA"
+  },
+  "url": "https://mohdassen.github.io/aws-consulting-roadmap/"
+ }
+}
+</script>
+<link rel="stylesheet" href="tools.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="back-bar"><a href="index.html" id="back-link">← Back to Home</a><span class="site-id">Mohammad Dassen · AWS Cloud Advisory</span></div>
+<div class="hero"><span class="tag">Learning</span><h1>Roadmap Progress Certificate</h1><p>Tick the phases you have completed and download a shareable progress card. Self-attested, not issued by AWS.</p></div>
+<div class="wrap">
+<div class="grid2"><div class="card"><h2>1 · Your progress</h2><label>Name</label><input id="nm" placeholder="Your name"><div id="ph" style="margin-top:10px"></div><p class="sub">This card is a personal progress record. It is not an AWS credential. Official certifications are verified on AWS Certification.</p></div>
+<div class="card"><h2>2 · Preview</h2><canvas id="cv" width="900" height="560" style="width:100%;border-radius:10px;border:1px solid var(--border)"></canvas><div class="bar" style="margin-top:10px"><button class="btn" id="dl">🖼 Download PNG</button></div></div></div>
+<div class="card no-print"><a class="btn" href="aws-roadmap.html">Open the roadmap →</a></div>
+</div>
+<footer>🎓 Learning Roadmap Certificate · <span>Mohammad Dassen</span> · AWS Cloud Advisory · Riyadh, Saudi Arabia</footer>
+<script src="md-core.js"></script>
+<script>
+var P=["Phase 1 · Cloud Practitioner","Phase 2 · Solutions Architect Associate","Phase 3 · Solutions Architect Professional","Phase 4 · Specialty (Security / ML)","Phase 5 · Partner & Ambassador track"],on={};
+try{on=JSON.parse(localStorage.getItem("md.cert")||"{}")}catch(e){}
+document.getElementById("ph").innerHTML=P.map(function(p,i){return '<label style="display:flex;gap:8px;text-transform:none;letter-spacing:0;font-size:.9rem;margin:6px 0"><input type="checkbox" style="width:auto" data-p="'+i+'" '+(on[i]?"checked":"")+'> '+p+'</label>'}).join("");
+function draw(){var c=document.getElementById("cv"),x=c.getContext("2d"),n=document.getElementById("nm").value||"Your Name",d=Object.keys(on).filter(function(k){return on[k]}).length;
+ x.fillStyle="#0a0e1a";x.fillRect(0,0,900,560);x.strokeStyle="#e5b04a";x.lineWidth=6;x.strokeRect(20,20,860,520);x.strokeStyle="#e5b04a55";x.lineWidth=1;x.strokeRect(34,34,832,492);
+ x.textAlign="center";x.fillStyle="#e5b04a";x.font="700 18px sans-serif";x.fillText("AWS MASTERY ROADMAP",450,90);x.fillStyle="#f2f5fa";x.font="700 38px sans-serif";x.fillText("Progress Certificate",450,145);
+ x.fillStyle="#9aa6bd";x.font="18px sans-serif";x.fillText("This records that",450,200);x.fillStyle="#fff";x.font="700 44px sans-serif";x.fillText(n,450,260);
+ x.fillStyle="#9aa6bd";x.font="18px sans-serif";x.fillText("has completed "+d+" of 5 roadmap phases",450,305);
+ for(var i=0;i<5;i++){x.fillStyle=on[i]?"#3ecf9a":"#252b3d";x.beginPath();x.arc(290+i*80,360,22,0,7);x.fill();x.fillStyle=on[i]?"#0a0e1a":"#667";x.font="700 18px sans-serif";x.fillText(on[i]?"✓":i+1,290+i*80,367)}
+ x.fillStyle="#9aa6bd";x.font="13px sans-serif";x.fillText("Self-attested progress record · not an AWS credential",450,440);x.fillStyle="#e5b04a";x.font="700 14px sans-serif";x.fillText("mohdassen.github.io/aws-consulting-roadmap",450,490)}
+document.addEventListener("change",function(e){if(e.target.dataset.p!=null){on[e.target.dataset.p]=e.target.checked;try{localStorage.setItem("md.cert",JSON.stringify(on))}catch(x){}draw()}});
+document.getElementById("nm").oninput=draw;
+document.getElementById("dl").onclick=function(){var a=document.createElement("a");a.href=document.getElementById("cv").toDataURL("image/png");a.download="roadmap-progress.png";a.click()};draw();
+</script>
+</body>
+</html>

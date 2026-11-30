@@ -8,7 +8,7 @@
   function tr(t) {
     var k = norm(t); if (!k) return null;
     if (DICT[k]) return DICT[k];
-    for (var i = 0; i < PATS.length; i++) { var m = k.match(PATS[i][0]); if (m) return PATS[i][1].apply(null, m); }
+    for (var i = 0; i < PATS.length; i++) { var m = k.match(PATS[i][0]); if (m) { var r = PATS[i][1].apply(null, m); if (r) return r; } }
     return null;
   }
   function skip(el) { while (el) { if (SKIP[el.nodeName] || (el.hasAttribute && (el.hasAttribute("data-i18n-skip") || el.classList.contains("preview")))) return true; el = el.parentNode; } return false; }

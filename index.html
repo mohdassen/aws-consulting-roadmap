@@ -133,9 +133,9 @@
 var C=window.SITE_CONFIG;
 document.getElementById("stats").innerHTML=C.owner.stats.map(function(s){return '<div><b>'+s.num+'</b><span>'+s.label+'</span></div>'}).join("");
 var filter="all";
-var J=[{k:"assess",i:"🧭",n:"Assess",q:"Where do we stand?",d:"Score your readiness, risk and compliance before you spend a riyal.",ids:["readiness","war-scan","nca-gap","migration-6r","nca-pdpl-compliance"],cta:["readiness","Start with the Readiness Scorecard"]},
+var J=[{k:"assess",i:"🧭",n:"Assess",q:"Where do we stand?",d:"Score your readiness, risk and compliance before you spend a riyal.",ids:["readiness","war-scan","nca-gap","migration-6r","nca-pdpl-compliance","scenario-game"],cta:["readiness","Start with the Readiness Scorecard"]},
  {k:"design",i:"📐",n:"Design",q:"What should the target look like?",d:"Design the landing zone, guardrails, DR and operating model — then export the code.",ids:["landing-zone","scp-generator","nca-mapper","dr-planner","ccoe-charter","governance-builder"],cta:["landing-zone","Open the Landing Zone Designer"]},
- {k:"justify",i:"💼",n:"Justify",q:"How do we make the business case?",d:"Model cost, regions and return, then turn the answer into a proposal.",ids:["tco-calculator","cost-compare","roi","proposal-sow"],cta:["tco-calculator","Open the TCO Calculator"]}];
+ {k:"justify",i:"💼",n:"Justify",q:"How do we make the business case?",d:"Model cost, regions and return, then turn the answer into a proposal.",ids:["tco-calculator","cost-compare","roi","bill-shock","proposal-sow"],cta:["tco-calculator","Open the TCO Calculator"]}];
 function byId(id){return C.cards.filter(function(c){return c.id===id})[0]}
 document.getElementById("journeys-grid").innerHTML=J.map(function(j,n){return '<div class="svc-c"><span class="n">0'+(n+1)+' · '+j.n.toUpperCase()+'</span><h3>'+j.i+' '+j.q+'</h3><p>'+j.d+'</p><ul class="jl">'+j.ids.map(function(id){var c=byId(id);return c?'<li><a href="'+c.url+'">'+c.title.replace(/ \(EN\/AR\)| \(SAR\)/g,"")+'</a></li>':""}).join("")+'</ul><a class="btn-x pri" href="'+byId(j.cta[0]).url+'">'+j.cta[1]+' →</a></div>'}).join("");
 function render(){

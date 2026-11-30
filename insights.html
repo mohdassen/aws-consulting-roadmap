@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="theme-init.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Decision Insights — Mohammad Dassen</title>
+<meta name="description" content="One-minute cloud decision cases for Saudi cloud teams, with the trade-offs explained, plus monthly public office hours.">
+<meta name="keywords" content="cloud decisions, FinOps, NCA, Saudi, advisory insights">
+<meta name="author" content="Mohammad Dassen">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mohdassen.github.io/aws-consulting-roadmap/insights.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohdassen.github.io/aws-consulting-roadmap/insights.html">
+<meta property="og:title" content="Cloud Decision Insights">
+<meta property="og:description" content="One-minute cloud decision cases for Saudi cloud teams, with the trade-offs explained, plus monthly public office hours.">
+<meta property="og:image" content="https://mohdassen.github.io/aws-consulting-roadmap/og-preview.png">
+<meta property="og:site_name" content="Mohammad Dassen — AWS Cloud Architect">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cloud Decision Insights">
+<meta name="twitter:description" content="One-minute cloud decision cases for Saudi cloud teams, with the trade-offs explained, plus monthly public office hours.">
+<meta name="twitter:image" content="https://mohdassen.github.io/aws-consulting-roadmap/og-preview.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "Cloud Decision Insights",
+ "description": "One-minute cloud decision cases for Saudi cloud teams, with the trade-offs explained, plus monthly public office hours.",
+ "url": "https://mohdassen.github.io/aws-consulting-roadmap/insights.html",
+ "author": {
+  "@type": "Person",
+  "name": "Mohammad Dassen",
+  "jobTitle": "AWS Cloud Architect & Strategic Consultant",
+  "address": {
+   "@type": "PostalAddress",
+   "addressLocality": "Riyadh",
+   "addressCountry": "SA"
+  },
+  "url": "https://mohdassen.github.io/aws-consulting-roadmap/"
+ }
+}
+</script>
+<link rel="stylesheet" href="tools.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="back-bar"><a href="index.html" id="back-link">← Back to Home</a><span class="site-id">Mohammad Dassen · AWS Cloud Advisory</span></div>
+<div class="hero"><span class="tag">Insights</span><h1>Cloud Decision Insights</h1><p>A one-minute read on a real decision, the options, and how a senior architect would weigh them.</p></div>
+<div class="wrap">
+<div id="cases"></div><div class="card"><h2>Monthly office hours</h2><p class="sub">A free 30-minute public Q&amp;A on cloud governance, migration and NCA/PDPL. Dates are announced in the newsletter.</p><div class="bar" id="oh"><a class="btn" href="cloud-brief.html">Subscribe to the Saudi Cloud Brief</a></div></div>
+</div>
+<footer>💡 Cloud Decision Insights · <span>Mohammad Dassen</span> · AWS Cloud Advisory · Riyadh, Saudi Arabia</footer>
+<script src="md-core.js"></script>
+<script>
+var X=[["Reserved capacity or Savings Plans first?","Context: steady workloads and a CFO asking for savings.","Start with right-sizing, then commit to the baseline you are sure of. Committing before clean-up locks in waste. Keep 20 to 30 percent uncommitted for change.","FinOps"],
+["Which region for regulated data?","Context: a university evaluating AWS for student records.","Treat residency as a gate, not a cost line. Confirm NCA, PDPL and sector rules in writing first, then compare cost among permitted regions.","Compliance"],
+["Build a landing zone or buy a managed one?","Context: a small platform team and a six-month deadline.","Use Control Tower for the baseline and add custom guardrails where policy demands. Hand-built landing zones are slower to audit.","Architecture"],
+["How much DR is enough?","Context: forty systems and one budget.","Tier systems by business impact. Backup and restore for most, warm standby only for the few with minutes-level tolerance. Test every tier annually.","Resilience"]];
+document.getElementById("cases").innerHTML=X.map(function(c,i){return '<div class="card"><span class="pill">'+c[3]+'</span><h2>'+(i+1)+' · '+c[0]+'</h2><p class="sub">'+c[1]+'</p><p>'+c[2]+'</p></div>'}).join("");
+window.addEventListener("load",function(){if(MD.cfg&&MD.cfg.calendly){var a=document.createElement("a");a.className="btn";a.href=MD.cfg.calendly;a.target="_blank";a.rel="noopener";a.textContent="📅 Book a call";document.getElementById("oh").appendChild(a)}});
+</script>
+</body>
+</html>

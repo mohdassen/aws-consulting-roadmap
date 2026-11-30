@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="theme-init.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Bill Shock Simulator — Mohammad Dassen</title>
+<meta name="description" content="Watch an unmanaged cloud bill burn money in real time, then switch on FinOps levers and see the waste fall. Editable assumptions, SAR, shareable result.">
+<meta name="keywords" content="cloud cost waste simulator, FinOps, AWS savings, Saudi Arabia">
+<meta name="author" content="Mohammad Dassen">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mohdassen.github.io/aws-consulting-roadmap/bill-shock.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohdassen.github.io/aws-consulting-roadmap/bill-shock.html">
+<meta property="og:title" content="Cloud Bill Shock Simulator">
+<meta property="og:description" content="Watch an unmanaged cloud bill burn money in real time, then switch on FinOps levers and see the waste fall. Editable assumptions, SAR, shareable result.">
+<meta property="og:image" content="https://mohdassen.github.io/aws-consulting-roadmap/og-preview.png">
+<meta property="og:site_name" content="Mohammad Dassen — AWS Cloud Architect">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cloud Bill Shock Simulator">
+<meta name="twitter:description" content="Watch an unmanaged cloud bill burn money in real time, then switch on FinOps levers and see the waste fall. Editable assumptions, SAR, shareable result.">
+<meta name="twitter:image" content="https://mohdassen.github.io/aws-consulting-roadmap/og-preview.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "Cloud Bill Shock Simulator",
+ "description": "Watch an unmanaged cloud bill burn money in real time, then switch on FinOps levers and see the waste fall. Editable assumptions, SAR, shareable result.",
+ "url": "https://mohdassen.github.io/aws-consulting-roadmap/bill-shock.html",
+ "author": {
+  "@type": "Person",
+  "name": "Mohammad Dassen",
+  "jobTitle": "AWS Cloud Architect & Strategic Consultant",
+  "address": {
+   "@type": "PostalAddress",
+   "addressLocality": "Riyadh",
+   "addressCountry": "SA"
+  },
+  "url": "https://mohdassen.github.io/aws-consulting-roadmap/"
+ }
+}
+</script>
+<link rel="stylesheet" href="tools.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="back-bar"><a href="index.html" id="back-link">← Back to Home</a><span class="site-id">Mohammad Dassen · AWS Cloud Advisory</span></div>
+<div class="hero"><span class="tag">Interactive · FinOps</span><h1>Cloud Bill Shock Simulator</h1><p>Set your monthly cloud spend, watch the meter, then switch on the levers that stop the burn.</p></div>
+<div class="wrap">
+<div class="card"><p class="sub" style="margin:0">Illustrative model: waste percentages are editable assumptions, not measurements of your environment. Industry surveys commonly estimate a quarter to a third of cloud spend is wasted.</p></div>
+<div class="card"><h2>1 · Your cloud spend</h2><label>Monthly cloud spend (SAR)</label><input type="number" id="spend" value="400000" min="1000" step="10000"></div>
+<div class="grid2"><div class="card" style="text-align:center"><h2>Money burning right now</h2>
+<div id="meter" style="font-size:2.4rem;font-weight:800;color:#f27d7d;font-variant-numeric:tabular-nums">SAR 0</div><div class="sub">wasted since you opened this page, at current settings</div><div id="rate" class="sub"></div></div>
+<div class="card"><h2>2 · Switch on the levers</h2><div id="levers"></div></div></div>
+<div class="card"><h2>Waste by source (SAR / month)</h2><div class="chart-box" id="bars"></div></div>
+<div class="card"><h2>Result</h2><div class="kpis" id="kpis"></div></div>
+<div class="card no-print"><h2>Share, export &amp; next step</h2><div class="bar" id="exp"></div><div class="bar"><button class="btn" id="b-share">🖼 Download share card (PNG)</button></div><p class="sub">Ready for a real review? <a href="work-with-me.html" style="color:var(--gold)">Request an assessment →</a></p></div>
+</div>
+<footer>💸 Cloud Bill Shock Simulator · <span>Mohammad Dassen</span> · AWS Cloud Advisory · Riyadh, Saudi Arabia</footer>
+<script src="md-core.js"></script>
+<script>
+var L=[{id:"idle",n:"Delete idle and unattached resources",w:6},{id:"size",n:"Right-size oversized instances",w:9},{id:"sched",n:"Schedule non-production off outside hours",w:5},{id:"store",n:"Storage lifecycle and tiering",w:3},{id:"commit",n:"Savings Plans / Reserved coverage",w:7},{id:"tag",n:"Tagging, budgets and anomaly alerts",w:2}];
+var on={},sp=400000,acc=0,last=Date.now();
+function fmt(n){return "SAR "+Math.round(n).toLocaleString("en-US")}
+function waste(){var tot=0,rem=0;L.forEach(function(l){var w=sp*l.w/100;tot+=w;if(!on[l.id])rem+=w});return {tot:tot,rem:rem}}
+function draw(){var W=waste();
+ document.getElementById("levers").innerHTML=L.map(function(l){return '<label style="display:flex;gap:10px;align-items:center;text-transform:none;letter-spacing:0;font-size:.9rem;margin:8px 0"><input type="checkbox" data-id="'+l.id+'" '+(on[l.id]?"checked":"")+' style="width:auto"> '+l.n+' <input type="number" data-w="'+l.id+'" value="'+l.w+'" min="0" max="30" style="width:64px;margin-inline-start:auto"> %</label>'}).join("");
+ document.getElementById("bars").innerHTML=L.map(function(l){var v=sp*l.w/100,m=sp*0.12;return '<div class="hbar"><span class="n">'+l.n+'</span><span class="tr"><span class="fl" style="display:block;width:'+Math.min(100,v/m*100)+'%;background:'+(on[l.id]?"#3ecf9a":"#f27d7d")+'"></span></span><span class="v">'+Math.round(v).toLocaleString("en-US")+'</span></div>'}).join("");
+ var rec=W.tot-W.rem;
+ document.getElementById("kpis").innerHTML='<div class="kpi"><b>'+Math.round(W.tot/sp*100)+'%</b><span>Estimated waste</span></div><div class="kpi"><b style="color:#3ecf9a">'+fmt(rec*12)+'</b><span>Recovered per year</span></div><div class="kpi"><b style="color:#f27d7d">'+fmt(W.rem*12)+'</b><span>Still burning per year</span></div>';
+ document.getElementById("rate").textContent="≈ "+fmt(W.rem/30/24/3600*3600)+" per hour";window.__W=W;window.__rec=rec}
+document.addEventListener("change",function(e){var t=e.target;if(t.dataset.id){on[t.dataset.id]=t.checked}else if(t.dataset.w){L.forEach(function(l){if(l.id===t.dataset.w)l.w=+t.value||0})}else if(t.id==="spend"){sp=+t.value||0}draw()});
+setInterval(function(){var W=window.__W||waste(),n=Date.now();acc+=W.rem/30/24/3600*((n-last)/1000);last=n;document.getElementById("meter").textContent=fmt(acc)},200);
+document.getElementById("b-share").onclick=function(){MD.shareCard({title:"Cloud Bill Shock",big:fmt(window.__rec*12),sub:"recoverable per year (illustrative)",lines:["Spend: "+fmt(sp)+" / month","Levers on: "+Object.keys(on).filter(function(k){return on[k]}).length+" of "+L.length],file:"bill-shock"})};
+MD.exportBar("#exp",function(){return "bill-shock"},function(){return "Cloud Bill Shock Simulation"},function(){var W=window.__W;return "# Cloud Bill Shock Simulation\n\nMonthly spend: "+fmt(sp)+"\n\nEstimated waste: "+fmt(W.tot)+" / month\n\nRecovered by selected levers: "+fmt(window.__rec)+" / month ("+fmt(window.__rec*12)+" / year)\n\n> Illustrative model with editable assumptions; not an audit."});
+draw();
+</script>
+</body>
+</html>

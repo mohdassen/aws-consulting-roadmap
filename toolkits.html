@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="theme-init.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Executive Toolkits — Mohammad Dassen</title>
+<meta name="description" content="Three board-ready toolkits that bundle the free tools, templates and checklists for governance, migration and compliance evidence. Download each as a Markdown pack.">
+<meta name="keywords" content="cloud governance toolkit, migration checklist, NCA evidence pack">
+<meta name="author" content="Mohammad Dassen">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mohdassen.github.io/aws-consulting-roadmap/toolkits.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohdassen.github.io/aws-consulting-roadmap/toolkits.html">
+<meta property="og:title" content="Executive Toolkits">
+<meta property="og:description" content="Three board-ready toolkits that bundle the free tools, templates and checklists for governance, migration and compliance evidence. Download each as a Markdown pack.">
+<meta property="og:image" content="https://mohdassen.github.io/aws-consulting-roadmap/og-preview.png">
+<meta property="og:site_name" content="Mohammad Dassen — AWS Cloud Architect">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Executive Toolkits">
+<meta name="twitter:description" content="Three board-ready toolkits that bundle the free tools, templates and checklists for governance, migration and compliance evidence. Download each as a Markdown pack.">
+<meta name="twitter:image" content="https://mohdassen.github.io/aws-consulting-roadmap/og-preview.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "Executive Toolkits",
+ "description": "Three board-ready toolkits that bundle the free tools, templates and checklists for governance, migration and compliance evidence. Download each as a Markdown pack.",
+ "url": "https://mohdassen.github.io/aws-consulting-roadmap/toolkits.html",
+ "author": {
+  "@type": "Person",
+  "name": "Mohammad Dassen",
+  "jobTitle": "AWS Cloud Architect & Strategic Consultant",
+  "address": {
+   "@type": "PostalAddress",
+   "addressLocality": "Riyadh",
+   "addressCountry": "SA"
+  },
+  "url": "https://mohdassen.github.io/aws-consulting-roadmap/"
+ }
+}
+</script>
+<link rel="stylesheet" href="tools.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="back-bar"><a href="index.html" id="back-link">← Back to Home</a><span class="site-id">Mohammad Dassen · AWS Cloud Advisory</span></div>
+<div class="hero"><span class="tag">Toolkits</span><h1>Executive Toolkits</h1><p>Bundled tools, templates and checklists. Pick a toolkit, follow the order, download the pack.</p></div>
+<div class="wrap">
+<div id="kits"></div><div class="card no-print"><p class="sub">Want these tailored and facilitated? <a href="work-with-me.html" style="color:var(--gold)">Request an engagement →</a></p></div>
+</div>
+<footer>🧰 Executive Toolkits · <span>Mohammad Dassen</span> · AWS Cloud Advisory · Riyadh, Saudi Arabia</footer>
+<script src="md-core.js"></script>
+<script>
+var K=[{id:"gov",i:"🏛️",n:"Cloud Governance in a Box",d:"Stand up ownership, guardrails and cost control.",s:[["Score readiness","readiness-scorecard.html"],["Draft the CCoE charter and RACI","ccoe-charter.html"],["Design the landing zone","landing-zone-designer.html"],["Generate guardrails","scp-generator.html"],["Build the governance framework","cloud-governance.html"],["Set FinOps levers","bill-shock.html"]],c:["Executive sponsor named","CCoE charter approved","Landing zone design signed off","Guardrails deployed in a test OU","Tagging policy and budgets live","Quarterly review scheduled"]},
+{id:"mig",i:"🚚",n:"Migration Starter Kit",d:"From inventory to a three-wave plan.",s:[["Inventory and 6R","migration-readiness.html"],["Compare regions","cost-compare.html"],["Plan DR","dr-planner.html"],["Make the case","tco-calculator.html"],["Scope the engagement","proposal-sow.html"]],c:["Application inventory with owners","6R decision per application","Wave plan agreed","DR pattern per system","Business case approved","Cutover runbooks drafted"]},
+{id:"cmp",i:"🛡️",n:"Compliance Evidence Pack",d:"Map NCA/PDPL themes to evidence.",s:[["Run the gap assessment","nca-gap-assessment.html"],["Explore controls","nca-control-explorer.html"],["Map to Config rules","nca-config-mapper.html"],["Review the checklist","nca-pdpl-compliance.html"],["Track remediation","engagement-tracker.html"]],c:["Gap assessment completed","Control owners assigned","AWS Config rules deployed","Manual-evidence list prepared","90-day remediation plan agreed","Evidence matrix reviewed with assessor"]}];
+document.getElementById("kits").innerHTML=K.map(function(k){return '<div class="card"><h2>'+k.i+' '+k.n+'</h2><p class="sub">'+k.d+'</p><ol>'+k.s.map(function(s){return '<li><a href="'+s[1]+'" style="color:var(--gold)">'+s[0]+'</a></li>'}).join("")+'</ol><div class="bar"><button class="btn" data-k="'+k.id+'">⬇ Download pack (.md)</button></div></div>'}).join("");
+document.addEventListener("click",function(e){var b=e.target.closest("[data-k]");if(!b)return;var k=K.filter(function(x){return x.id===b.dataset.k})[0];
+ var md="# "+k.n+"\n\n"+k.d+"\n\n## Steps\n\n"+k.s.map(function(s,i){return (i+1)+". "+s[0]+" — https://mohdassen.github.io/aws-consulting-roadmap/"+s[1]}).join("\n")+"\n\n## Checklist\n\n"+k.c.map(function(c){return "- [ ] "+c}).join("\n")+"\n\n---\nPrepared by Mohammad Dassen · AWS Cloud Advisory · Riyadh. Indicative guidance.";
+ MD.download&&MD.download(k.id+"-toolkit.md",md,"text/markdown");if(MD.track)MD.track("toolkit-"+k.id)});
+</script>
+</body>
+</html>

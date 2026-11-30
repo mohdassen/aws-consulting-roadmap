@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="theme-init.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ask the Architect: Scenario Game — Mohammad Dassen</title>
+<meta name="description" content="Three high-pressure cloud scenarios, three decisions each. Balance security, cost, resilience and reputation and see how a senior architect would decide.">
+<meta name="keywords" content="cloud incident scenario, decision game, security, resilience">
+<meta name="author" content="Mohammad Dassen">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mohdassen.github.io/aws-consulting-roadmap/scenario-game.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohdassen.github.io/aws-consulting-roadmap/scenario-game.html">
+<meta property="og:title" content="Ask the Architect: Scenario Game">
+<meta property="og:description" content="Three high-pressure cloud scenarios, three decisions each. Balance security, cost, resilience and reputation and see how a senior architect would decide.">
+<meta property="og:image" content="https://mohdassen.github.io/aws-consulting-roadmap/og-preview.png">
+<meta property="og:site_name" content="Mohammad Dassen — AWS Cloud Architect">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ask the Architect: Scenario Game">
+<meta name="twitter:description" content="Three high-pressure cloud scenarios, three decisions each. Balance security, cost, resilience and reputation and see how a senior architect would decide.">
+<meta name="twitter:image" content="https://mohdassen.github.io/aws-consulting-roadmap/og-preview.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "Ask the Architect: Scenario Game",
+ "description": "Three high-pressure cloud scenarios, three decisions each. Balance security, cost, resilience and reputation and see how a senior architect would decide.",
+ "url": "https://mohdassen.github.io/aws-consulting-roadmap/scenario-game.html",
+ "author": {
+  "@type": "Person",
+  "name": "Mohammad Dassen",
+  "jobTitle": "AWS Cloud Architect & Strategic Consultant",
+  "address": {
+   "@type": "PostalAddress",
+   "addressLocality": "Riyadh",
+   "addressCountry": "SA"
+  },
+  "url": "https://mohdassen.github.io/aws-consulting-roadmap/"
+ }
+}
+</script>
+<link rel="stylesheet" href="tools.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="back-bar"><a href="index.html" id="back-link">← Back to Home</a><span class="site-id">Mohammad Dassen · AWS Cloud Advisory</span></div>
+<div class="hero"><span class="tag">Interactive · Training</span><h1>Ask the Architect</h1><p>Three scenarios. Real trade-offs. Your decisions move four scores.</p></div>
+<div class="wrap">
+<div class="card" id="stage"></div><div class="card"><h2>Scoreboard</h2><div class="chart-box" id="bars"></div></div><div class="card no-print"><div class="bar" id="exp"></div><div class="bar"><button class="btn" id="b-share">🖼 Download share card (PNG)</button><button class="btn danger" id="b-restart">Restart</button></div></div>
+</div>
+<footer>🎮 Ask the Architect: Scenario Game · <span>Mohammad Dassen</span> · AWS Cloud Advisory · Riyadh, Saudi Arabia</footer>
+<script src="md-core.js"></script>
+<script>
+var S=[{t:"Regulator audit tomorrow",q:"Your NCA assessor arrives tomorrow. Logging is partial and no one owns the evidence.",o:[["Work overnight to collect screenshots manually",{sec:-1,cost:0,res:-1,rep:1},"Fast but fragile: evidence is not repeatable."],["Enable AWS Config and Security Hub now and present the gap plan honestly",{sec:2,cost:-1,res:1,rep:2},"Best answer: transparent, automated evidence and a dated plan."],["Ask to postpone without a plan",{sec:-2,cost:0,res:0,rep:-2},"Signals weak ownership."]]},
+{t:"A region goes down",q:"Your primary region is degraded. The business wants the app back within the hour.",o:[["Fail over to the warm standby per the tested runbook",{sec:1,cost:-1,res:3,rep:2},"Tested runbooks turn a crisis into a drill."],["Rebuild from scratch in another region",{sec:0,cost:-2,res:-1,rep:-1},"Without IaC and tested DR this is slow and error-prone."],["Wait for the provider to recover",{sec:0,cost:1,res:-3,rep:-2},"Cheapest short term, costly for the business."]]},
+{t:"The bill doubled",q:"Finance reports cloud spend doubled this quarter with no explanation.",o:[["Freeze all new workloads",{sec:0,cost:1,res:0,rep:-1},"Stops the bleeding but blocks the business."],["Enforce tags, set budgets and anomaly alerts, then right-size the top five cost drivers",{sec:1,cost:3,res:0,rep:1},"Visibility first, then targeted action."],["Move everything back on-premises",{sec:0,cost:-2,res:-2,rep:-1},"A costly overreaction to a governance gap."]]}];
+var sc,step,log;function reset(){sc={sec:0,cost:0,res:0,rep:0};step=0;log=[]}reset();
+var N={sec:"Security",cost:"Cost control",res:"Resilience",rep:"Reputation"},CL={sec:"#f27d7d",cost:"#3ecf9a",res:"#38cfc0",rep:"#b79cf5"};
+function draw(){var st=document.getElementById("stage");
+ if(step<S.length){var s=S[step];st.innerHTML='<h2>Scenario '+(step+1)+' of '+S.length+' · '+s.t+'</h2><p>'+s.q+'</p>'+s.o.map(function(o,i){return '<button class="btn" style="display:block;width:100%;text-align:start;margin:8px 0" data-o="'+i+'">'+o[0]+'</button>'}).join("")+(log.length?'<p class="sub">Last: '+log[log.length-1]+'</p>':"")}
+ else{var tot=0;Object.keys(sc).forEach(function(k){tot+=sc[k]});var r=tot>=12?"Principal Architect":tot>=7?"Senior Architect":"Architect in training";st.innerHTML='<h2>Your rating: '+r+'</h2><p class="sub">Total '+tot+' (max about 22)</p>'+log.map(function(l){return "<p>• "+l+"</p>"}).join("");window.__r=r;window.__t=tot}
+ document.getElementById("bars").innerHTML=Object.keys(sc).map(function(k){var p=Math.max(0,Math.min(100,(sc[k]+3)/9*100));return '<div class="hbar"><span class="n">'+N[k]+'</span><span class="tr"><span class="fl" style="display:block;width:'+p+'%;background:'+CL[k]+'"></span></span><span class="v">'+sc[k]+'</span></div>'}).join("")}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-o]");if(!b||step>=S.length)return;var o=S[step].o[+b.dataset.o];Object.keys(o[1]).forEach(function(k){sc[k]+=o[1][k]});log.push(S[step].t+": "+o[2]);step++;draw()});
+document.getElementById("b-restart").onclick=function(){reset();draw()};
+document.getElementById("b-share").onclick=function(){MD.shareCard({title:"Ask the Architect",big:window.__r||"In progress",sub:"Scenario game result",lines:Object.keys(sc).map(function(k){return N[k]+": "+sc[k]}),file:"architect-game"})};
+MD.exportBar("#exp",function(){return "architect-game"},function(){return "Ask the Architect result"},function(){return "# Ask the Architect\n\nRating: "+(window.__r||"in progress")+"\n\n"+log.map(function(l){return "- "+l}).join("\n")});draw();
+</script>
+</body>
+</html>

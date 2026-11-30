@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="theme-init.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Architecture Battle — Mohammad Dassen</title>
+<meta name="description" content="Two AWS designs, five criteria, your weights. Pick what matters most and see which architecture wins for you.">
+<meta name="keywords" content="AWS architecture comparison, trade-offs, decision">
+<meta name="author" content="Mohammad Dassen">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mohdassen.github.io/aws-consulting-roadmap/architecture-battle.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohdassen.github.io/aws-consulting-roadmap/architecture-battle.html">
+<meta property="og:title" content="Architecture Battle">
+<meta property="og:description" content="Two AWS designs, five criteria, your weights. Pick what matters most and see which architecture wins for you.">
+<meta property="og:image" content="https://mohdassen.github.io/aws-consulting-roadmap/og-preview.png">
+<meta property="og:site_name" content="Mohammad Dassen — AWS Cloud Architect">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Architecture Battle">
+<meta name="twitter:description" content="Two AWS designs, five criteria, your weights. Pick what matters most and see which architecture wins for you.">
+<meta name="twitter:image" content="https://mohdassen.github.io/aws-consulting-roadmap/og-preview.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "Architecture Battle",
+ "description": "Two AWS designs, five criteria, your weights. Pick what matters most and see which architecture wins for you.",
+ "url": "https://mohdassen.github.io/aws-consulting-roadmap/architecture-battle.html",
+ "author": {
+  "@type": "Person",
+  "name": "Mohammad Dassen",
+  "jobTitle": "AWS Cloud Architect & Strategic Consultant",
+  "address": {
+   "@type": "PostalAddress",
+   "addressLocality": "Riyadh",
+   "addressCountry": "SA"
+  },
+  "url": "https://mohdassen.github.io/aws-consulting-roadmap/"
+ }
+}
+</script>
+<link rel="stylesheet" href="tools.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="back-bar"><a href="index.html" id="back-link">← Back to Home</a><span class="site-id">Mohammad Dassen · AWS Cloud Advisory</span></div>
+<div class="hero"><span class="tag">Interactive · Architecture</span><h1>Architecture Battle</h1><p>Two designs enter. You decide what matters. The scores are the author's indicative view; the weights are yours.</p></div>
+<div class="wrap">
+<div class="card"><h2>1 · Choose a battle</h2><div class="tabs" id="tabs"></div><p class="sub" id="bsub"></p></div>
+<div class="grid2"><div class="card"><h2>2 · Set your priorities</h2><div id="w"></div></div><div class="card" style="text-align:center"><h2>Winner for you</h2><div id="win" style="font-size:1.6rem;font-weight:800"></div><div class="sub" id="margin"></div><svg id="radar" viewBox="0 0 300 260" style="max-width:340px;width:100%"></svg></div></div>
+<div class="card"><h2>Why</h2><div id="why"></div></div>
+<div class="card no-print"><h2>Your vote</h2><p class="sub">Votes are stored in this browser only, there is no shared leaderboard.</p><div class="bar" id="vote"></div></div>
+<div class="card no-print"><div class="bar" id="exp"></div></div>
+</div>
+<footer>⚔️ Architecture Battle · <span>Mohammad Dassen</span> · AWS Cloud Advisory · Riyadh, Saudi Arabia</footer>
+<script src="md-core.js"></script>
+<script>
+var C=["Cost","Resilience","Compliance","Simplicity","Speed to deliver"];
+var B=[{n:"Web app hosting",a:{n:"Single-AZ EC2 monolith",s:[5,1,2,4,5],w:"Cheapest and fastest to launch, but one failure takes you down and audit evidence is manual."},b:{n:"Multi-AZ containers + managed DB",s:[3,5,4,3,3],w:"Costs more and takes longer, but survives zone failure and centralises logging for NCA evidence."}},
+{n:"Data platform",a:{n:"Self-managed Hadoop on EC2",s:[2,3,3,1,1],w:"Full control but heavy operations and slow to deliver."},b:{n:"Serverless analytics (S3 + Athena/Glue)",s:[4,4,4,5,4],w:"Pay-per-use, little to operate, encryption and access logging built in."}},
+{n:"Disaster recovery",a:{n:"Backup & Restore",s:[5,2,3,5,5],w:"Lowest cost, but recovery takes hours to days."},b:{n:"Warm Standby in second region",s:[2,5,4,2,2],w:"Minutes of recovery for critical systems, at roughly double the footprint. Check data-residency rules first."}}];
+var cur=0,W=[3,3,3,3,3],V={};try{V=JSON.parse(localStorage.getItem("md.battle")||"{}")}catch(e){}
+function score(s){var t=0,m=0;s.forEach(function(v,i){t+=v*W[i];m+=5*W[i]});return m?t/m*100:0}
+function radar(b){var cx=150,cy=130,r=95,svg="";[.33,.66,1].forEach(function(f){svg+='<polygon points="'+C.map(function(_,i){var a=-Math.PI/2+i*2*Math.PI/5;return (cx+r*f*Math.cos(a))+","+(cy+r*f*Math.sin(a))}).join(" ")+'" fill="none" stroke="var(--border)"/>'});
+ [[b.a.s,"#6ea8fe"],[b.b.s,"#e5b04a"]].forEach(function(x){svg+='<polygon points="'+x[0].map(function(v,i){var a=-Math.PI/2+i*2*Math.PI/5;return (cx+r*v/5*Math.cos(a))+","+(cy+r*v/5*Math.sin(a))}).join(" ")+'" fill="'+x[1]+'" fill-opacity=".25" stroke="'+x[1]+'" stroke-width="2"/>'});
+ C.forEach(function(c,i){var a=-Math.PI/2+i*2*Math.PI/5;svg+='<text x="'+(cx+(r+22)*Math.cos(a))+'" y="'+(cy+(r+14)*Math.sin(a)+3)+'" text-anchor="middle" font-size="10" fill="var(--muted)">'+c+'</text>'});document.getElementById("radar").innerHTML=svg}
+function draw(){var b=B[cur],sa=score(b.a.s),sb=score(b.b.s);
+ document.getElementById("tabs").innerHTML=B.map(function(x,i){return '<button class="'+(i===cur?"on":"")+'" data-b="'+i+'">'+x.n+'</button>'}).join("");
+ document.getElementById("bsub").innerHTML='<b style="color:#6ea8fe">'+b.a.n+'</b> vs <b style="color:#e5b04a">'+b.b.n+'</b>';
+ document.getElementById("w").innerHTML=C.map(function(c,i){return '<label>'+c+' · '+W[i]+'</label><input type="range" min="0" max="5" value="'+W[i]+'" data-c="'+i+'">'}).join("");
+ var win=sa>=sb?b.a:b.b;document.getElementById("win").innerHTML='🏆 '+win.n;document.getElementById("margin").textContent="Weighted score "+Math.round(sa)+" vs "+Math.round(sb);
+ document.getElementById("why").innerHTML='<p><b style="color:#6ea8fe">'+b.a.n+':</b> '+b.a.w+'</p><p><b style="color:#e5b04a">'+b.b.n+':</b> '+b.b.w+'</p>';
+ document.getElementById("vote").innerHTML=[b.a,b.b].map(function(x,j){var k=cur+"-"+j;return '<button class="btn" data-v="'+k+'">Vote '+x.n+' ('+(V[k]||0)+')</button>'}).join("");radar(b);window.__md="# Architecture Battle: "+b.n+"\n\nWinner for your priorities: "+win.n+"\n\n"+C.map(function(c,i){return "- "+c+" weight "+W[i]}).join("\n")}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-b]");if(t){cur=+t.dataset.b;draw()}var v=e.target.closest("[data-v]");if(v){V[v.dataset.v]=(V[v.dataset.v]||0)+1;try{localStorage.setItem("md.battle",JSON.stringify(V))}catch(x){}draw()}});
+document.addEventListener("input",function(e){if(e.target.dataset.c!=null){W[+e.target.dataset.c]=+e.target.value;draw()}});
+MD.exportBar("#exp",function(){return "architecture-battle"},function(){return "Architecture Battle"},function(){return window.__md});draw();
+</script>
+</body>
+</html>

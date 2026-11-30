@@ -130,6 +130,7 @@
 <div class="foot" id="foot"></div>
 
 <script src="site-config.js"></script>
+<script src="city.js"></script>
 <script>
 var C=window.SITE_CONFIG;
 document.getElementById("stats").innerHTML=C.owner.stats.map(function(s){return '<div><b>'+s.num+'</b><span>'+s.label+'</span></div>'}).join("");
@@ -163,7 +164,6 @@ window.addEventListener("load",function(){
    else{st.textContent="Could not send. Please email "+C.owner.email+" directly.";st.className="hf-status err"}})})});
 document.getElementById("foot").innerHTML='© '+new Date().getFullYear()+' <span>'+C.owner.name+'</span> · '+C.owner.title+' · Riyadh, Saudi Arabia';
 </script>
-<script src="city.js"></script>
 <script src="md-brand.js" defer></script>
 <script src="md-core.js" defer></script>
 </body>

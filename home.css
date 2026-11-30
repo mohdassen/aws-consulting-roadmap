@@ -119,3 +119,15 @@ html[dir=rtl] .rc-btn span{display:inline-block;transform:scaleX(-1)}
 @keyframes bob{50%{transform:translateY(-9px)}}
 @media(max-width:900px){.fchip{display:none}.ring-card{max-width:440px;margin:0 auto}.o1,.o2,.o3{opacity:.12}}
 @media(prefers-reduced-motion:reduce){.hero-h *,.ring-card{animation:none!important;opacity:1!important;transform:none!important}.arc{stroke-dasharray:var(--len) var(--rest)!important}}
+.adgo-h{display:flex;flex-wrap:wrap;gap:.1em .32em;font-size:clamp(2.3rem,5.2vw,4rem)!important;line-height:1.05;margin-bottom:14px!important}
+.adgo-h .w{display:inline-block;opacity:0;transform:translateY(24px);animation:rv .8s cubic-bezier(.2,.7,.2,1) forwards;position:relative;color:var(--c)}
+.adgo-h .w::after{content:"";position:absolute;inset-inline:0;bottom:-6px;height:3px;border-radius:3px;background:var(--c);transform:scaleX(0);transform-origin:left;animation:ul .7s forwards;animation-delay:inherit}
+.adgo-h .w b{font:inherit}.adgo-h .w .en::after{content:"."}
+.adgo-h .w:nth-child(n){animation-fill-mode:forwards}
+@keyframes ul{to{transform:scaleX(1)}}
+.sub-h{font-size:clamp(1.15rem,2vw,1.5rem);font-family:Georgia,serif;font-style:italic;color:var(--gold);margin:6px 0 18px;opacity:0;animation:rv .9s .9s forwards}
+.ar{display:none}html[dir=rtl] .ar{display:inline}html[dir=rtl] .en{display:none}
+html[dir=rtl] .adgo-h .w::after{transform-origin:right}
+@media(prefers-reduced-motion:reduce){.adgo-h .w::after{transform:scaleX(1)!important}}
+.adgo-h{font-size:clamp(2rem,4.3vw,3.3rem)!important}
+html[dir=rtl] .adgo-h{font-size:clamp(1.9rem,3.6vw,2.9rem)!important;gap:.1em .45em}

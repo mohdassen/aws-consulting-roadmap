@@ -19,7 +19,7 @@ window.SITE_CONFIG = {
       { num: "20+",  label: "Years Experience" },
       { num: "39",   label: "Tools Published"  },
       { num: "18mo", label: "AWS Mastery Plan"  },
-      { num: "∞",    label: "Ambition"          }
+      { num: "5",    label: "ADGO Framework Phases" }
     ],
     chips: [
       { label: "🏅 AWS Certified",       color: "gold"   },

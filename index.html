@@ -56,26 +56,35 @@
 </div></header>
 
 <main>
-<div class="hero-h"><div class="wrap hero-grid">
-  <div>
+<div class="hero-h"><div class="hero-bg" aria-hidden="true"><i class="o o1"></i><i class="o o2"></i><i class="o o3"></i><span class="grid-fx"></span></div><div class="wrap hero-grid">
+  <div class="hero-copy">
     <div class="eyebrow">AWS Cloud Architect · Riyadh</div>
-    <h1>Cloud governance &amp; migration advisory for <em>Saudi organisations</em></h1>
-    <p class="lead">Twenty years of enterprise infrastructure, now focused on helping universities, government entities and enterprises adopt AWS securely — aligned with NCA, PDPL and Vision 2030.</p>
-    <div class="cta-row"><a class="btn-x pri" href="work-with-me.html">Request an assessment →</a><a class="btn-x" href="#tools">Explore free tools</a></div>
-    <div class="creds"><span class="cred">4× AWS Professional</span><span class="cred">PMP</span><span class="cred">ITIL</span><span class="cred">TOGAF</span></div>
+    <h1><span class="rv">Cloud you can defend to your</span> <em class="rv">board and your regulator</em></h1>
+    <div class="ar-tag" lang="ar" dir="rtl">حوكمة سحابية تصمد أمام مجلس الإدارة والجهة التنظيمية</div>
+    <p class="lead">Cloud governance &amp; migration advisory for Saudi organisations — universities, government entities and enterprises adopting AWS securely, aligned with NCA, PDPL and Vision 2030.</p>
+    <div class="cta-row"><a class="btn-x pri shine" href="work-with-me.html">Request an assessment →</a><a class="btn-x ghost" href="readiness-scorecard.html">Take the free 3-minute scorecard</a></div>
+    <div class="proof"><span class="pf">20+ years</span><span class="pf">4× AWS Professional</span><span class="pf">PMP · ITIL · TOGAF</span></div>
+    <div class="hx-trust"><small>Trusted by teams at</small><b>PNU</b><b>IMAMU</b><b>Edarat Cloud</b></div>
   </div>
-  <div class="vis" aria-label="Sample NCA/PDPL assessment output">
-    <h4>Sample output · NCA/PDPL gap assessment</h4>
-    <svg viewBox="0 0 360 300" width="100%" role="img" aria-label="Sample radar chart of control-family maturity">
-      <g fill="none" stroke="var(--border2)">
-        <polygon points="180,40 292,100 292,200 180,260 68,200 68,100"/><polygon points="180,80 257,120 257,180 180,220 103,180 103,120"/><polygon points="180,120 222,140 222,160 180,180 138,160 138,140"/>
-        <line x1="180" y1="150" x2="180" y2="40"/><line x1="180" y1="150" x2="292" y2="100"/><line x1="180" y1="150" x2="292" y2="200"/><line x1="180" y1="150" x2="180" y2="260"/><line x1="180" y1="150" x2="68" y2="200"/><line x1="180" y1="150" x2="68" y2="100"/>
+  <div class="ring-card" aria-label="The ADGO framework: Assess, Design, Govern, Optimise, Enable">
+    <div class="rc-top"><span class="live"><i></i>Live framework</span><span class="rc-ver">ADGO</span></div>
+    <svg viewBox="0 0 360 340" width="100%" role="img" aria-label="Animated ADGO ring with a readiness score">
+      <defs>
+        <radialGradient id="rg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="var(--gold)" stop-opacity=".22"/><stop offset="1" stop-color="var(--gold)" stop-opacity="0"/></radialGradient>
+        <filter id="gl"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <circle cx="180" cy="170" r="150" fill="url(#rg)" class="pulse"/>
+      <g class="orbit"><circle cx="180" cy="170" r="146" fill="none" stroke="var(--border2)" stroke-dasharray="2 7"/><circle cx="180" cy="24" r="5" fill="var(--gold)" filter="url(#gl)"/></g>
+      <g fill="none" stroke-width="16" stroke-linecap="round" transform="rotate(-90 180 170)" id="arcs"></g>
+      <g text-anchor="middle" font-family="Georgia,serif">
+        <text x="180" y="168" font-size="58" font-weight="700" fill="var(--text)" id="rc-score">0</text>
+        <text x="180" y="192" font-size="11" fill="var(--muted2)" font-family="Segoe UI" letter-spacing="2">READINESS / 100</text>
       </g>
-      <polygon points="180,70 262,112 240,196 180,236 112,176 100,112" fill="var(--gold)" fill-opacity=".18" stroke="var(--gold)" stroke-width="2.5"/>
-      <g fill="var(--gold)"><circle cx="180" cy="70" r="4"/><circle cx="262" cy="112" r="4"/><circle cx="240" cy="196" r="4"/><circle cx="180" cy="236" r="4"/><circle cx="112" cy="176" r="4"/><circle cx="100" cy="112" r="4"/></g>
-      <g font-size="11" fill="var(--muted2)" text-anchor="middle" font-family="Segoe UI"><text x="180" y="30">Governance</text><text x="316" y="100">Identity</text><text x="316" y="212">Data</text><text x="180" y="280">Monitoring</text><text x="44" y="212">Resilience</text><text x="44" y="100">Cloud</text></g>
+      <g id="rc-lbl" font-size="11.5" font-weight="700" font-family="Segoe UI" text-anchor="middle"></g>
     </svg>
-    <small>Illustrative sample — run the free tool to score your own environment</small>
+    <a class="rc-btn" href="readiness-scorecard.html">Score your readiness in 3 minutes <span>→</span></a>
+    <small>Illustrative — run the free scorecard to score your own environment</small>
+    <div class="fchip c1">NCA ✓</div><div class="fchip c2">PDPL ✓</div><div class="fchip c3">Vision 2030</div>
   </div>
 </div></div>
 
@@ -109,7 +118,7 @@
   <div class="sec-eye">About</div><h2 class="sec-h">Background &amp; focus</h2>
   <p class="sec-s">Senior IT Infrastructure Specialist with 20+ years of experience, moving into strategic cloud advisory and governance leadership in the Saudi market.</p>
   <div class="about">
-    <div class="panel"><h3>Consulting focus</h3><p>Cloud transformation advisory for Saudi government entities, universities and enterprises — data centre migration, cloud adoption planning and governance frameworks aligned with Vision 2030.</p><div class="clients" id="clients"></div></div>
+    <div class="panel"><h3>Consulting focus</h3><p>Cloud transformation advisory for Saudi government entities, universities and enterprises — data centre migration, cloud adoption planning and governance frameworks aligned with Vision 2030.</p><div class="hx-trust" id="clients"></div></div>
     <div class="panel"><h3>AWS mastery journey</h3><div class="tl" id="tl"></div></div>
   </div>
 </div></section>
@@ -166,5 +175,15 @@ document.getElementById("foot").innerHTML='© '+new Date().getFullYear()+' <span
 </script>
 <script src="md-brand.js" defer></script>
 <script src="md-core.js" defer></script>
+<script>
+(function(){var P=[["Assess","#6ea8fe",82],["Design","#e5b04a",68],["Govern","#3ecf9a",74],["Optimise","#b79cf5",58],["Enable","#38cfc0",71]];
+var g=document.getElementById("arcs"),L=document.getElementById("rc-lbl");if(!g)return;
+var R=118,C=2*Math.PI*R,seg=C/5,gap=14,ns="http://www.w3.org/2000/svg",tot=0;
+P.forEach(function(p,i){var bg=document.createElementNS(ns,"circle");bg.setAttribute("cx",180);bg.setAttribute("cy",170);bg.setAttribute("r",R);bg.setAttribute("stroke","var(--border)");bg.setAttribute("stroke-dasharray",(seg-gap)+" "+(C-seg+gap));bg.setAttribute("stroke-dashoffset",-i*seg);g.appendChild(bg);
+var c=document.createElementNS(ns,"circle");c.setAttribute("cx",180);c.setAttribute("cy",170);c.setAttribute("r",R);c.setAttribute("stroke",p[1]);c.setAttribute("class","arc");c.style.setProperty("--len",(seg-gap)*p[2]/100);c.style.setProperty("--rest",C);c.style.setProperty("--off",-i*seg);c.style.animationDelay=(.4+i*.18)+"s";c.setAttribute("stroke-dasharray","0 "+C);c.setAttribute("stroke-dashoffset",-i*seg);g.appendChild(c);
+var a=((i+.5)/5)*2*Math.PI-Math.PI/2,x=180+(R+34)*Math.cos(a),y=170+(R+30)*Math.sin(a)+4;var t=document.createElementNS(ns,"text");t.setAttribute("x",x);t.setAttribute("y",y);t.setAttribute("fill",p[1]);t.textContent=p[0];L.appendChild(t);tot+=p[2];});
+var T=Math.round(tot/5),el=document.getElementById("rc-score"),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(rm){el.textContent=T;return}var t0=null;function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0-500)/1500);if(k>0)el.textContent=Math.round(T*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f);else el.textContent=T}requestAnimationFrame(f)})();
+</script>
 </body>
 </html>

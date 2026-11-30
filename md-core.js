@@ -6,6 +6,8 @@
     newsletter: "",                         // optional: email-service subscribe endpoint (e.g. Buttondown embed URL)
     formEndpoint: "",                        // optional: Formspree-style endpoint (https://formspree.io/f/xxxx)
     calendly: "",                            // optional booking link
+    store: { report: "", templates: "", course: "", retainer: "" },   // optional display prices, e.g. "SAR 299"
+    pay: { report: "", templates: "", course: "", retainer: "" },     // optional payment links (Stripe/Payment link)
     goatcounter: "mohdassen",                       // optional: your GoatCounter code, e.g. "mohdassen"
     site: "https://mohdassen.github.io/aws-consulting-roadmap/"
   };

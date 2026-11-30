@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="theme-init.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Governance Health Report — Mohammad Dassen</title>
+<meta name="description" content="Turn your saved scorecard, Well-Architected scan and NCA/PDPL results into a branded, board-ready report with priorities and a 90-day plan. Print to PDF.">
+<meta name="keywords" content="cloud governance health report, board report, 90-day plan">
+<meta name="author" content="Mohammad Dassen">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mohdassen.github.io/aws-consulting-roadmap/health-report.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohdassen.github.io/aws-consulting-roadmap/health-report.html">
+<meta property="og:title" content="Cloud Governance Health Report">
+<meta property="og:description" content="Turn your saved scorecard, Well-Architected scan and NCA/PDPL results into a branded, board-ready report with priorities and a 90-day plan. Print to PDF.">
+<meta property="og:image" content="https://mohdassen.github.io/aws-consulting-roadmap/og-preview.png">
+<meta property="og:site_name" content="Mohammad Dassen — AWS Cloud Architect">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cloud Governance Health Report">
+<meta name="twitter:description" content="Turn your saved scorecard, Well-Architected scan and NCA/PDPL results into a branded, board-ready report with priorities and a 90-day plan. Print to PDF.">
+<meta name="twitter:image" content="https://mohdassen.github.io/aws-consulting-roadmap/og-preview.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "Cloud Governance Health Report",
+ "description": "Turn your saved scorecard, Well-Architected scan and NCA/PDPL results into a branded, board-ready report with priorities and a 90-day plan. Print to PDF.",
+ "url": "https://mohdassen.github.io/aws-consulting-roadmap/health-report.html",
+ "author": {
+  "@type": "Person",
+  "name": "Mohammad Dassen",
+  "jobTitle": "AWS Cloud Architect & Strategic Consultant",
+  "address": {
+   "@type": "PostalAddress",
+   "addressLocality": "Riyadh",
+   "addressCountry": "SA"
+  },
+  "url": "https://mohdassen.github.io/aws-consulting-roadmap/"
+ }
+}
+</script>
+<link rel="stylesheet" href="tools.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="back-bar"><a href="index.html" id="back-link">← Back to Home</a><span class="site-id">Mohammad Dassen · AWS Cloud Advisory</span></div>
+<div class="hero"><span class="tag">Report · PDF</span><h1>Cloud Governance Health Report</h1><p>Combine your results into a branded, board-ready report with a 90-day plan. Save as PDF.</p></div>
+<div class="wrap">
+<div class="card no-print"><h2>1 · Report details</h2><div class="grid2"><div><label>Organisation</label><input id="org" placeholder="e.g. Your University"></div><div><label>Prepared by</label><input id="by" value="Mohammad Dassen"></div></div>
+<div id="src" style="margin-top:10px"></div><div class="bar"><button class="btn" id="smp">Load sample results</button><button class="btn" id="pr">🖨 Save as PDF / Print</button></div><p class="sub">Uses results saved in this browser by the free tools. Nothing is uploaded.</p></div>
+<div id="rep"></div>
+</div>
+<footer>📑 Cloud Governance Health Report · <span>Mohammad Dassen</span> · AWS Cloud Advisory · Riyadh, Saudi Arabia</footer>
+<script src="nca-data.js"></script>
+<script src="md-core.js"></script>
+<script>
+var SRC=[["readiness","Readiness Scorecard","readiness-scorecard.html",{str:"Strategy & Governance",sec:"Security & Compliance",ops:"Operations & Resilience",fin:"Cost & FinOps",ppl:"People & Skills",mig:"Migration Readiness"}],
+["war-scan","Well-Architected Quick Scan","war-quick-scan.html",{cost:"Cost Optimization",ops:"Operational Excellence",perf:"Performance Efficiency",rel:"Reliability",sec:"Security",sus:"Sustainability"}],
+["nca-gap","NCA / PDPL Gap Assessment","nca-gap-assessment.html",null]];
+var ACT={"readiness:str":"Appoint an executive sponsor and approve a one-page cloud strategy and policy set.","readiness:sec":"Run the NCA/PDPL gap assessment, enforce MFA and central logging, and assign control owners.","readiness:ops":"Define RTO/RPO per system, stand up monitoring and an incident process, test one restore.","readiness:fin":"Introduce mandatory tags, budgets, anomaly alerts and a monthly cost review.","readiness:ppl":"Charter a small Cloud Centre of Excellence and fund a certification plan.","readiness:mig":"Inventory applications and assign a 6R strategy and wave to each.",
+"war-scan:cost":"Right-size, schedule non-production off-hours and review commitment coverage.","war-scan:ops":"Add runbooks, alarms and post-incident reviews for critical workloads.","war-scan:perf":"Load-test before launch and review instance and storage choices.","war-scan:rel":"Spread workloads across AZs and test failover.","war-scan:sec":"Centralise logging, enforce least privilege and review public exposure.","war-scan:sus":"Include carbon and utilisation targets in design reviews.",
+"nca-gap":"Close the critical control gaps first and assemble evidence for the rest."};
+var NF={};NCA.families.forEach(function(f){NF[f.id]=f.en.replace(/ \(.*\)/,"")});
+var SAMPLE={readiness:{overall:54,tier:"Developing",areas:[{id:"str",score:70},{id:"sec",score:45},{id:"ops",score:38},{id:"fin",score:30},{id:"ppl",score:60},{id:"mig",score:80}]},"war-scan":{overall:62,tier:"Medium",areas:[{id:"cost",score:35},{id:"ops",score:55},{id:"perf",score:70},{id:"rel",score:60},{id:"sec",score:75},{id:"sus",score:45}]},"nca-gap":{overall:1.8,families:[{id:"gov",score:2.2},{id:"iam",score:1.4},{id:"net",score:2},{id:"data",score:1.6},{id:"ops",score:1.2},{id:"ir",score:1.5},{id:"cloud",score:2.1},{id:"pdpl",score:1.9}]}};
+var use=null;
+function getR(k){if(use&&use[k])return use[k];var r=MD.results.get(k);return r?r.data:null}
+function norm(k,r){var items=[];
+ if(k==="nca-gap"){var sc=r.families||[];var mx=3;items=sc.map(function(f){return {n:NF[f.id]||f.id,p:Math.round(f.score/mx*100),a:ACT["nca-gap"]}});var ov=Math.round((r.overall||0)/mx*100);return {ov:ov,items:items}}
+ var nm=SRC.filter(function(s){return s[0]===k})[0][3];items=(r.areas||[]).map(function(a){return {n:nm[a.id]||a.id,p:a.score,a:ACT[k+":"+a.id]||""}});return {ov:r.overall,items:items}}
+function rag(p){return p<40?["#f27d7d","Priority"]:p<70?["#f0b45a","Developing"]:["#3ecf9a","Strong"]}
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function draw(){
+ document.getElementById("src").innerHTML=SRC.map(function(s){var r=getR(s[0]);return '<div class="bar" style="margin:4px 0"><span class="pill'+(r?"":" red")+'">'+(r?"✓":"✗")+" "+s[1]+'</span>'+(r?"":'<a class="btn sm" href="'+s[2]+'">Take it →</a>')+"</div>"}).join("");
+ var got=SRC.filter(function(s){return getR(s[0])}),org=document.getElementById("org").value||"Your Organisation",by=document.getElementById("by").value||"Mohammad Dassen",dt=new Date().toISOString().slice(0,10);
+ var h='<div class="card rp"><div style="display:flex;gap:14px;align-items:center">'+(window.MDB?MDB.logo(54):"")+'<div><div style="color:var(--gold);font-weight:800;letter-spacing:.08em;font-size:.75rem">CLOUD GOVERNANCE HEALTH REPORT</div><h1 style="font-size:1.9rem;margin:2px 0">'+esc(org)+'</h1><div class="sub">Prepared by '+esc(by)+" · "+dt+' · Indicative self-assessment, not an audit</div></div></div></div>';
+ if(!got.length){h+='<div class="card"><p>No saved results yet. Take one of the free assessments above, or load the sample.</p></div>';document.getElementById("rep").innerHTML=h;return}
+ var all=[],ovs=[];h+='<div class="card rp"><h2>Executive summary</h2>';
+ got.forEach(function(s){var n=norm(s[0],getR(s[0]));ovs.push(n.ov);n.items.forEach(function(i){all.push({src:s[1],n:i.n,p:i.p,a:i.a})});var c=rag(n.ov);h+='<div class="hbar"><span class="n">'+s[1]+'</span><span class="tr"><span class="fl" style="display:block;width:'+n.ov+'%;background:'+c[0]+'"></span></span><span class="v" style="width:130px">'+n.ov+"% · "+c[1]+"</span></div>"});
+ var idx=Math.round(ovs.reduce(function(a,b){return a+b},0)/ovs.length),ci=rag(idx);
+ h+='<div class="kpis"><div class="kpi"><b style="color:'+ci[0]+'">'+idx+'%</b><span>Governance health index</span></div><div class="kpi"><b>'+got.length+' / 3</b><span>Assessments included</span></div><div class="kpi"><b>'+all.filter(function(x){return x.p<40}).length+'</b><span>Priority areas</span></div></div></div>';
+ all.sort(function(a,b){return a.p-b.p});
+ h+='<div class="card rp"><h2>Detailed scores</h2>'+got.map(function(s){var n=norm(s[0],getR(s[0]));return '<h3 style="margin:12px 0 4px;font-size:.95rem">'+s[1]+"</h3>"+n.items.map(function(i){var c=rag(i.p);return '<div class="hbar"><span class="n">'+esc(i.n)+'</span><span class="tr"><span class="fl" style="display:block;width:'+i.p+'%;background:'+c[0]+'"></span></span><span class="v">'+i.p+"</span></div>"}).join("")}).join("")+"</div>";
+ var top=all.slice(0,3);
+ h+='<div class="card rp"><h2>Top priorities</h2>'+top.map(function(t,i){return '<div style="padding:10px 0;border-top:1px solid var(--border)"><b>'+(i+1)+". "+esc(t.n)+" — "+t.p+'%</b> <span class="sub">('+t.src+")</span><div>"+esc(t.a)+"</div></div>"}).join("")+"</div>";
+ var rest=all.slice(3,6),ph=[["Days 1–30 · Stabilise",top.slice(0,1).concat(top.slice(1,2))],["Days 31–60 · Build",top.slice(2).concat(rest.slice(0,1))],["Days 61–90 · Embed",rest.slice(1)]];
+ h+='<div class="card rp"><h2>90-day plan</h2><div class="grid2" style="grid-template-columns:repeat(3,1fr)">'+ph.map(function(p){return '<div><b style="color:var(--gold)">'+p[0]+'</b><ul>'+(p[1].length?p[1].map(function(x){return "<li><b>"+esc(x.n)+":</b> "+esc(x.a)+"</li>"}).join(""):"<li>Review progress, refresh scores and report to the sponsor.</li>")+"</ul></div>"}).join("")+"</div></div>";
+ h+='<div class="card rp"><h2>Next step</h2><p>Turn this plan into a fixed-scope engagement: Well-Architected Review, NCA/PDPL gap assessment or governance workshop.</p><p class="sub">'+MD.cfg.email+" · "+MD.cfg.linkedin+'</p><p class="sub">Disclaimer: indicative self-assessment based on answers supplied by the organisation; not an audit, certification or legal advice.</p></div>';
+ document.getElementById("rep").innerHTML=h;window.__idx=idx}
+["org","by"].forEach(function(i){document.getElementById(i).oninput=draw});
+document.getElementById("smp").onclick=function(){use=SAMPLE;document.getElementById("org").value=document.getElementById("org").value||"Sample University";draw()};
+document.getElementById("pr").onclick=function(){window.print()};
+draw();
+</script>
+</body>
+</html>

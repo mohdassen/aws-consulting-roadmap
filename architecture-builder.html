@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="theme-init.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Architecture Builder — Mohammad Dassen</title>
+<meta name="description" content="Click AWS building blocks into a layered architecture and watch indicative cost, resilience, security and NCA/PDPL theme coverage update live.">
+<meta name="keywords" content="AWS architecture builder, NCA coverage, cost estimate">
+<meta name="author" content="Mohammad Dassen">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mohdassen.github.io/aws-consulting-roadmap/architecture-builder.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohdassen.github.io/aws-consulting-roadmap/architecture-builder.html">
+<meta property="og:title" content="Architecture Builder">
+<meta property="og:description" content="Click AWS building blocks into a layered architecture and watch indicative cost, resilience, security and NCA/PDPL theme coverage update live.">
+<meta property="og:image" content="https://mohdassen.github.io/aws-consulting-roadmap/og-preview.png">
+<meta property="og:site_name" content="Mohammad Dassen — AWS Cloud Architect">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Architecture Builder">
+<meta name="twitter:description" content="Click AWS building blocks into a layered architecture and watch indicative cost, resilience, security and NCA/PDPL theme coverage update live.">
+<meta name="twitter:image" content="https://mohdassen.github.io/aws-consulting-roadmap/og-preview.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "Architecture Builder",
+ "description": "Click AWS building blocks into a layered architecture and watch indicative cost, resilience, security and NCA/PDPL theme coverage update live.",
+ "url": "https://mohdassen.github.io/aws-consulting-roadmap/architecture-builder.html",
+ "author": {
+  "@type": "Person",
+  "name": "Mohammad Dassen",
+  "jobTitle": "AWS Cloud Architect & Strategic Consultant",
+  "address": {
+   "@type": "PostalAddress",
+   "addressLocality": "Riyadh",
+   "addressCountry": "SA"
+  },
+  "url": "https://mohdassen.github.io/aws-consulting-roadmap/"
+ }
+}
+</script>
+<link rel="stylesheet" href="tools.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="back-bar"><a href="index.html" id="back-link">← Back to Home</a><span class="site-id">Mohammad Dassen · AWS Cloud Advisory</span></div>
+<div class="hero"><span class="tag">Interactive · Design</span><h1>Architecture Builder</h1><p>Add building blocks, see your architecture take shape and watch the scores move.</p></div>
+<div class="wrap">
+<div class="grid2" style="align-items:start"><div class="card"><h2>1 · Building blocks</h2><p class="sub">Click to add or remove. Costs are indicative monthly SAR for a small production workload.</p><div id="pal"></div></div>
+<div class="card"><h2>2 · Your architecture</h2><svg id="dia" viewBox="0 0 440 380" style="width:100%"></svg></div></div>
+<div class="grid2"><div class="card"><h2>3 · Scores</h2><div class="kpis" id="kp"></div><div class="chart-box" id="bars"></div></div>
+<div class="card"><h2>NCA / PDPL theme coverage</h2><div id="cov"></div><p class="sub">Indicative mapping of components to control themes; not an audit.</p></div></div>
+<div class="card no-print"><div class="bar" id="exp"></div><div class="bar"><button class="btn" id="smp">Load sample (regulated web app)</button><button class="btn danger" id="clr">Clear</button></div></div>
+</div>
+<footer>🧱 Architecture Builder · <span>Mohammad Dassen</span> · AWS Cloud Advisory · Riyadh, Saudi Arabia</footer>
+<script src="nca-data.js"></script>
+<script src="md-core.js"></script>
+<script>
+var L=[["Edge","#6ea8fe"],["Network","#38cfc0"],["Compute","#e5b04a"],["Data","#b79cf5"],["Security","#f27d7d"],["Governance","#3ecf9a"]];
+var C=[["cf","CloudFront",0,300,{perf:2,cost:0},["net"]],["waf","AWS WAF",0,180,{sec:3},["net","cloud"]],["alb","Load balancer",1,220,{res:1},["net"]],["vpc","Multi-AZ VPC + segmentation",1,120,{sec:2,res:2},["net"]],
+["ec2","EC2 Auto Scaling",2,900,{res:1},[]],["ecs","ECS / Fargate",2,1100,{res:2},[]],["lam","Lambda",2,250,{res:1},[]],
+["rds","RDS Multi-AZ",3,1500,{res:3},["data"]],["s3","S3 (versioned, encrypted)",3,150,{res:2,sec:1},["data","pdpl"]],["ddb","DynamoDB",3,400,{res:2},[]],["bkp","AWS Backup + cross-region copy",3,350,{res:3},["data","ir"]],
+["kms","KMS customer keys",4,60,{sec:2},["data","pdpl"]],["gd","GuardDuty + Security Hub",4,330,{sec:3},["ops","ir","gov"]],["iam","IAM Identity Center + MFA",4,0,{sec:3},["iam"]],["sm","Secrets Manager",4,100,{sec:1},["iam"]],
+["ct","CloudTrail org trail",5,120,{sec:2},["ops","gov"]],["cfg","AWS Config rules",5,200,{sec:2},["gov","cloud"]],["org","Organizations + SCP guardrails",5,0,{sec:3},["gov","net","cloud"]],["bud","Budgets + anomaly alerts",5,0,{cost:1},["gov"]]];
+var on={};
+function tot(){var t={sec:0,res:0,perf:0,cost:0,sar:0},cv={};C.forEach(function(c){if(on[c[0]]){t.sar+=c[3];for(var k in c[4])t[k]+=c[4][k];c[5].forEach(function(f){cv[f]=(cv[f]||0)+1})}});return {t:t,cv:cv}}
+function draw(){
+ document.getElementById("pal").innerHTML=L.map(function(l,i){return '<div style="margin:8px 0"><b style="color:'+l[1]+'">'+l[0]+'</b><div class="bar">'+C.filter(function(c){return c[2]===i}).map(function(c){return '<button class="btn sm" data-c="'+c[0]+'" style="'+(on[c[0]]?"background:"+l[1]+";color:#0a0e1a;border-color:"+l[1]:"")+'">'+(on[c[0]]?"✓ ":"+ ")+c[1]+'</button>'}).join("")+'</div></div>'}).join("");
+ var s="";L.forEach(function(l,i){var y=12+i*60,its=C.filter(function(c){return c[2]===i&&on[c[0]]});s+='<rect x="8" y="'+y+'" width="424" height="52" rx="8" fill="var(--s2)" stroke="'+l[1]+'" stroke-opacity=".5"/><text x="16" y="'+(y+14)+'" font-size="10" fill="'+l[1]+'" font-weight="700">'+l[0].toUpperCase()+'</text>';
+  its.forEach(function(c,j){var w=Math.min(110,(404-(its.length-1)*6)/its.length);s+='<rect x="'+(16+j*(w+6))+'" y="'+(y+20)+'" width="'+w+'" height="26" rx="5" fill="'+l[1]+'"/><text x="'+(16+j*(w+6)+w/2)+'" y="'+(y+37)+'" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0a0e1a">'+(c[1].length>17?c[1].slice(0,16)+"…":c[1])+'</text>'});
+  if(!its.length)s+='<text x="216" y="'+(y+37)+'" text-anchor="middle" font-size="11" fill="var(--muted)">empty layer</text>'});
+ document.getElementById("dia").innerHTML=s;
+ var r=tot(),t=r.t,F=NCA.families,cov=F.filter(function(f){return r.cv[f.id]}).length,pc=Math.round(cov/F.length*100);
+ document.getElementById("kp").innerHTML='<div class="kpi"><b>SAR '+t.sar.toLocaleString("en-US")+'</b><span>Indicative / month</span></div><div class="kpi"><b style="color:#3ecf9a">'+pc+'%</b><span>Themes covered</span></div><div class="kpi"><b>'+Object.keys(on).filter(function(k){return on[k]}).length+'</b><span>Components</span></div>';
+ var bar=function(n,v,m,c){return '<div class="hbar"><span class="n">'+n+'</span><span class="tr"><span class="fl" style="display:block;width:'+Math.min(100,v/m*100)+'%;background:'+c+'"></span></span><span class="v">'+v+'</span></div>'};
+ document.getElementById("bars").innerHTML=bar("Security",t.sec,14,"#f27d7d")+bar("Resilience",t.res,14,"#38cfc0")+bar("Performance",t.perf,4,"#6ea8fe");
+ document.getElementById("cov").innerHTML=F.map(function(f){var n=r.cv[f.id]||0;return '<div class="hbar"><span class="n">'+f.en.replace(/ \(.*\)/,"")+'</span><span class="tr"><span class="fl" style="display:block;width:'+Math.min(100,n*34)+'%;background:'+(n?"#3ecf9a":"#f27d7d")+'"></span></span><span class="v">'+(n?"✓":"gap")+'</span></div>'}).join("");
+ window.__md="# Architecture Builder\n\nComponents: "+C.filter(function(c){return on[c[0]]}).map(function(c){return c[1]}).join(", ")+"\n\nIndicative monthly cost: SAR "+t.sar.toLocaleString("en-US")+"\n\nTheme coverage: "+pc+"%\n\n> Indicative; not an audit or quotation."}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-c]");if(b){on[b.dataset.c]=!on[b.dataset.c];draw()}});
+document.getElementById("clr").onclick=function(){on={};draw()};
+document.getElementById("smp").onclick=function(){on={};["cf","waf","alb","vpc","ecs","rds","s3","bkp","kms","gd","iam","ct","cfg","org","bud"].forEach(function(k){on[k]=1});draw()};
+MD.exportBar("#exp",function(){return "architecture-builder"},function(){return "Architecture Builder"},function(){return window.__md});draw();
+</script>
+</body>
+</html>

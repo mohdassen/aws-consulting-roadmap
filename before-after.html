@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="theme-init.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Before & After: From Chaos to Governed AWS — Mohammad Dassen</title>
+<meta name="description" content="Drag to transform a tangled on-premises estate into a governed AWS landing zone, then watch guardrails block a risky request in real time.">
+<meta name="keywords" content="cloud migration before after, landing zone, guardrails">
+<meta name="author" content="Mohammad Dassen">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mohdassen.github.io/aws-consulting-roadmap/before-after.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohdassen.github.io/aws-consulting-roadmap/before-after.html">
+<meta property="og:title" content="Before & After: From Chaos to Governed AWS">
+<meta property="og:description" content="Drag to transform a tangled on-premises estate into a governed AWS landing zone, then watch guardrails block a risky request in real time.">
+<meta property="og:image" content="https://mohdassen.github.io/aws-consulting-roadmap/og-preview.png">
+<meta property="og:site_name" content="Mohammad Dassen — AWS Cloud Architect">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Before & After: From Chaos to Governed AWS">
+<meta name="twitter:description" content="Drag to transform a tangled on-premises estate into a governed AWS landing zone, then watch guardrails block a risky request in real time.">
+<meta name="twitter:image" content="https://mohdassen.github.io/aws-consulting-roadmap/og-preview.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "Before & After: From Chaos to Governed AWS",
+ "description": "Drag to transform a tangled on-premises estate into a governed AWS landing zone, then watch guardrails block a risky request in real time.",
+ "url": "https://mohdassen.github.io/aws-consulting-roadmap/before-after.html",
+ "author": {
+  "@type": "Person",
+  "name": "Mohammad Dassen",
+  "jobTitle": "AWS Cloud Architect & Strategic Consultant",
+  "address": {
+   "@type": "PostalAddress",
+   "addressLocality": "Riyadh",
+   "addressCountry": "SA"
+  },
+  "url": "https://mohdassen.github.io/aws-consulting-roadmap/"
+ }
+}
+</script>
+<link rel="stylesheet" href="tools.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="back-bar"><a href="index.html" id="back-link">← Back to Home</a><span class="site-id">Mohammad Dassen · AWS Cloud Advisory</span></div>
+<div class="hero"><span class="tag">Interactive · Visual</span><h1>From Chaos to a Governed Landing Zone</h1><p>Drag the slider. Then watch a guardrail stop a risky action.</p></div>
+<div class="wrap">
+<div class="card" style="padding:10px"><div style="position:relative" id="stage"><svg id="sc" viewBox="0 0 800 420" style="width:100%;display:block;border-radius:10px"></svg></div>
+<input type="range" id="sl" min="0" max="100" value="50" style="width:100%;margin-top:8px" aria-label="Before and after slider"><div class="bar" style="justify-content:space-between"><b>◀ On-premises estate</b><b>Governed AWS landing zone ▶</b></div></div>
+<div class="grid2"><div class="card"><h2>Illustrative impact</h2><label>Current annual run cost (SAR)</label><input type="number" id="ru" value="6000000" step="100000"><div class="kpis" id="kp" style="margin-top:10px"></div><p class="sub">Illustrative percentages (editable in the page code): not a quotation.</p></div>
+<div class="card"><h2>Guardrail in action</h2><p class="sub">Requests flow through the landing zone. Compliant ones pass; the risky one is blocked by a Service Control Policy.</p><div class="bar"><button class="btn" id="rp">▶ Replay</button></div><div id="log" class="sub" style="min-height:48px"></div></div></div>
+</div>
+<footer>🔀 Before & After: From Chaos to Governed AWS · <span>Mohammad Dassen</span> · AWS Cloud Advisory · Riyadh, Saudi Arabia</footer>
+<script src="md-core.js"></script>
+<script>
+var NS="http://www.w3.org/2000/svg",sc=document.getElementById("sc");
+function R(x,y,w,h,f,s,rx){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx||4)+'" fill="'+f+'"'+(s?' stroke="'+s+'"':"")+'/>'}
+function build(){var s='<defs><clipPath id="cl"><rect id="cr" x="0" y="0" width="400" height="420"/></clipPath></defs>';
+ /* AFTER (full background) */
+ s+=R(0,0,800,420,"var(--s2)",0,0)+'<text x="30" y="34" font-size="14" font-weight="800" fill="#3ecf9a">GOVERNED LANDING ZONE</text>';
+ var ous=[["Security",30,"#f27d7d"],["Infrastructure",220,"#38cfc0"],["Workloads-Prod",410,"#e5b04a"],["Workloads-NonProd",600,"#6ea8fe"]];
+ ous.forEach(function(o){s+=R(o[1],70,170,150,"var(--s3)",o[2],10)+'<text x="'+(o[1]+85)+'" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="'+o[2]+'">'+o[0]+'</text>';for(var i=0;i<3;i++)s+=R(o[1]+16+i*50,110,40,28,o[2],0,5)+R(o[1]+16+i*50,148,40,28,o[2],0,5).replace('fill="'+o[2]+'"','fill="'+o[2]+'" opacity=".5"')});
+ s+=R(30,248,740,44,"none","#3ecf9a",10).replace('fill="none"','fill="#3ecf9a" fill-opacity=".12" stroke-dasharray="6 4"')+'<text x="400" y="275" text-anchor="middle" font-size="13" font-weight="700" fill="#3ecf9a">🛡 SCP guardrails · CloudTrail · Config · Security Hub</text>';
+ s+='<text x="400" y="330" text-anchor="middle" font-size="13" fill="var(--text)">Tagged · Budgeted · Auditable · NCA-aligned</text><g id="fl"></g>';
+ /* BEFORE (clipped) */
+ s+='<g clip-path="url(#cl)">'+R(0,0,800,420,"#241a1a",0,0)+'<text x="30" y="34" font-size="14" font-weight="800" fill="#f27d7d">ON-PREMISES ESTATE</text>';
+ var seed=7;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+ for(var i=0;i<26;i++){var x=30+rnd()*700,y=60+rnd()*290;s+=R(x,y,34+rnd()*30,22+rnd()*40,["#6b4a4a","#4a3b3b","#7a5b3a"][i%3],"#f27d7d",3)}
+ for(var j=0;j<34;j++){var a=[30+rnd()*740,60+rnd()*300],b=[30+rnd()*740,60+rnd()*300];s+='<path d="M'+a+' Q'+(a[0]+b[0])/2+' '+(a[1]+b[1])/2+rnd()*80+' '+b+'" stroke="#f27d7d" stroke-opacity=".45" fill="none"/>'}
+ s+='<text x="400" y="395" text-anchor="middle" font-size="13" fill="#f2a1a1">Unknown owners · Manual changes · Audit scramble · Idle capacity</text></g>';
+ s+='<line id="dv" x1="400" y1="0" x2="400" y2="420" stroke="#fff" stroke-width="3"/><circle id="hd" cx="400" cy="210" r="14" fill="#fff" stroke="#0a0e1a" stroke-width="3"/><text id="hl" x="400" y="215" text-anchor="middle" font-size="14" fill="#0a0e1a">↔</text>';
+ sc.innerHTML=s;slide(50)}
+function slide(v){var x=v*8;document.getElementById("cr").setAttribute("width",x);var d=document.getElementById("dv");d.setAttribute("x1",x);d.setAttribute("x2",x);document.getElementById("hd").setAttribute("cx",x);document.getElementById("hl").setAttribute("x",x)}
+document.getElementById("sl").oninput=function(){slide(+this.value);calc()};
+function calc(){var r=+document.getElementById("ru").value||0,p=+document.getElementById("sl").value/100;var sv=r*.28*p,f=function(n){return "SAR "+Math.round(n).toLocaleString("en-US")};document.getElementById("kp").innerHTML='<div class="kpi"><b style="color:#3ecf9a">'+f(sv)+'</b><span>Illustrative saving / yr</span></div><div class="kpi"><b>'+Math.round(p*100)+'%</b><span>Migrated &amp; governed</span></div>'}
+document.getElementById("ru").oninput=calc;
+function flow(){var g=document.getElementById("fl");g.innerHTML="";var lg=document.getElementById("log");lg.textContent="";
+ var req=[["Deploy tagged EC2 in approved region",1,"Workloads-Prod"],["Enable encrypted S3 bucket",1,"Workloads-NonProd"],["Disable CloudTrail logging",0,"Security"]];
+ req.forEach(function(q,i){var tx=q[2]==="Security"?115:q[2]==="Workloads-Prod"?495:685;var path="M400 6 L400 245 L"+tx+" 245 L"+tx+(q[1]?" 150":" 262");
+  var c=document.createElementNS(NS,"circle");c.setAttribute("r",7);c.setAttribute("fill",q[1]?"#3ecf9a":"#f27d7d");c.setAttribute("opacity",0);
+  c.innerHTML='<set attributeName="opacity" to="1" begin="'+(i*2.4)+'s"/><animateMotion dur="2s" begin="'+(i*2.4)+'s" fill="freeze" path="'+path+'"/>'+(q[1]?"":'<animate attributeName="r" values="7;22;0" begin="'+(i*2.4+1.9)+'s" dur=".5s" fill="freeze"/>');g.appendChild(c);
+  setTimeout(function(){lg.innerHTML+=(q[1]?"✅ Allowed: ":"⛔ Blocked by SCP: ")+q[0]+"<br>"},i*2400+1900)})}
+document.getElementById("rp").onclick=flow;build();calc();setTimeout(flow,500);
+</script>
+</body>
+</html>

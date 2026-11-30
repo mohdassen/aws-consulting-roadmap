@@ -11,7 +11,7 @@
     for (var i = 0; i < PATS.length; i++) { var m = k.match(PATS[i][0]); if (m) { var r = PATS[i][1].apply(null, m); if (r) return r; } }
     return null;
   }
-  function skip(el) { while (el) { if (SKIP[el.nodeName] || (el.hasAttribute && (el.hasAttribute("data-i18n-skip") || el.classList.contains("preview")))) return true; el = el.parentNode; } return false; }
+  function skip(el) { while (el) { if (SKIP[String(el.nodeName).toUpperCase()] || (el.hasAttribute && (el.hasAttribute("data-i18n-skip") || el.classList.contains("preview")))) return true; el = el.parentNode; } return false; }
   function run(root) {
     if (!DICT) return; busy = true; if (obs) obs.disconnect();
     var w = document.createTreeWalker(root || document.body, NodeFilter.SHOW_TEXT, null), n, nodes = [];

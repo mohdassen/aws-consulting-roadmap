@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="theme-init.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Migration Wave Simulator — Mohammad Dassen</title>
+<meta name="description" content="Plan migration waves on a Gantt timeline with team capacity, contingency and cost. See the end date, total effort and risk heatmap update as you change assumptions.">
+<meta name="keywords" content="migration wave planning, gantt, AWS migration cost">
+<meta name="author" content="Mohammad Dassen">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mohdassen.github.io/aws-consulting-roadmap/wave-simulator.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohdassen.github.io/aws-consulting-roadmap/wave-simulator.html">
+<meta property="og:title" content="Migration Wave Simulator">
+<meta property="og:description" content="Plan migration waves on a Gantt timeline with team capacity, contingency and cost. See the end date, total effort and risk heatmap update as you change assumptions.">
+<meta property="og:image" content="https://mohdassen.github.io/aws-consulting-roadmap/og-preview.png">
+<meta property="og:site_name" content="Mohammad Dassen — AWS Cloud Architect">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Migration Wave Simulator">
+<meta name="twitter:description" content="Plan migration waves on a Gantt timeline with team capacity, contingency and cost. See the end date, total effort and risk heatmap update as you change assumptions.">
+<meta name="twitter:image" content="https://mohdassen.github.io/aws-consulting-roadmap/og-preview.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "Migration Wave Simulator",
+ "description": "Plan migration waves on a Gantt timeline with team capacity, contingency and cost. See the end date, total effort and risk heatmap update as you change assumptions.",
+ "url": "https://mohdassen.github.io/aws-consulting-roadmap/wave-simulator.html",
+ "author": {
+  "@type": "Person",
+  "name": "Mohammad Dassen",
+  "jobTitle": "AWS Cloud Architect & Strategic Consultant",
+  "address": {
+   "@type": "PostalAddress",
+   "addressLocality": "Riyadh",
+   "addressCountry": "SA"
+  },
+  "url": "https://mohdassen.github.io/aws-consulting-roadmap/"
+ }
+}
+</script>
+<link rel="stylesheet" href="tools.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="back-bar"><a href="index.html" id="back-link">← Back to Home</a><span class="site-id">Mohammad Dassen · AWS Cloud Advisory</span></div>
+<div class="hero"><span class="tag">Interactive · Migration</span><h1>Migration Wave Simulator</h1><p>Change teams, contingency and applications. Watch the timeline, cost and risk move.</p></div>
+<div class="wrap">
+<div class="card"><h2>1 · Assumptions</h2><div class="grid2" style="grid-template-columns:repeat(4,1fr)"><div><label>Teams in parallel</label><input type="number" id="tm" value="2" min="1" max="8"></div><div><label>Contingency (%)</label><input type="number" id="ct" value="20"></div><div><label>Cost per person-week (SAR)</label><input type="number" id="rt" value="15000" step="500"></div><div><label>Start date</label><input type="date" id="sd"></div></div><p class="sub">Default rate = SAR 3,000/day × 5 days. All values are editable assumptions.</p></div>
+<div class="card"><h2>2 · Applications</h2><table class="t"><thead><tr><th>Application</th><th>Effort (person-weeks)</th><th>Risk</th><th></th></tr></thead><tbody id="rows"></tbody></table><div class="bar"><button class="btn" id="add">＋ Add application</button><button class="btn" id="smp">Load sample</button></div></div>
+<div class="card"><h2>3 · Timeline</h2><div id="gt" style="overflow-x:auto"></div><div class="kpis" id="kp"></div></div>
+<div class="grid2"><div class="card"><h2>Risk heatmap</h2><div id="hm"></div></div><div class="card"><h2>Insight</h2><div id="in"></div></div></div>
+<div class="card no-print"><div class="bar" id="exp"></div></div>
+</div>
+<footer>📆 Migration Wave Simulator · <span>Mohammad Dassen</span> · AWS Cloud Advisory · Riyadh, Saudi Arabia</footer>
+<script src="md-core.js"></script>
+<script>
+var A=[],RK=["","Low","Medium","High"],WC=["","#3ecf9a","#e5b04a","#f27d7d"];
+document.getElementById("sd").value=new Date().toISOString().slice(0,10);
+function rows(){document.getElementById("rows").innerHTML=A.map(function(a,i){return '<tr><td><input data-f="n" data-i="'+i+'" value="'+a.n+'"></td><td><input type="number" data-f="e" data-i="'+i+'" value="'+a.e+'" min="1" style="width:90px"></td><td><select data-f="r" data-i="'+i+'">'+[1,2,3].map(function(r){return '<option value="'+r+'"'+(a.r===r?" selected":"")+">"+RK[r]+"</option>"}).join("")+'</select></td><td><button class="btn sm danger" data-d="'+i+'">✕</button></td></tr>'}).join("");calc()}
+function calc(){var T=Math.max(1,+document.getElementById("tm").value||1),ct=1+(+document.getElementById("ct").value||0)/100,rt=+document.getElementById("rt").value||0,sd=new Date(document.getElementById("sd").value||Date.now());
+ var bars=[],t0=0,W=[[],[],[]];A.forEach(function(a){W[a.r-1].push(a)});var wend=[];
+ W.forEach(function(w,wi){if(!w.length){wend.push(t0);return}var lanes=[];for(var i=0;i<T;i++)lanes.push(t0);w.slice().sort(function(a,b){return b.e-a.e}).forEach(function(a){var li=lanes.indexOf(Math.min.apply(null,lanes)),s=lanes[li],d=a.e*ct;bars.push({n:a.n,s:s,d:d,w:wi+1,r:a.r,l:li});lanes[li]=s+d});t0=Math.max.apply(null,lanes)+1;wend.push(t0)});
+ var end=bars.length?Math.max.apply(null,bars.map(function(b){return b.s+b.d})):0,eff=A.reduce(function(s,a){return s+a.e},0),cost=eff*ct*rt;
+ var W_=Math.max(700,end*22+160),H=bars.length*26+50,sc=(W_-200)/Math.max(end,1),svg='<svg viewBox="0 0 '+W_+" "+H+'" width="'+W_+'" height="'+H+'" style="min-width:100%">';
+ for(var k=0;k<=end;k+=4)svg+='<line x1="'+(160+k*sc)+'" y1="20" x2="'+(160+k*sc)+'" y2="'+H+'" stroke="var(--border)"/><text x="'+(160+k*sc)+'" y="14" font-size="10" fill="var(--muted)" text-anchor="middle">W'+k+"</text>";
+ bars.sort(function(a,b){return a.s-b.s||a.l-b.l}).forEach(function(b,i){var y=26+i*26;svg+='<text x="154" y="'+(y+13)+'" text-anchor="end" font-size="11" fill="var(--text)">'+b.n+'</text><rect x="'+(160+b.s*sc)+'" y="'+y+'" width="'+Math.max(4,b.d*sc)+'" height="18" rx="4" fill="'+WC[b.r]+'"><title>'+b.n+": "+b.d.toFixed(1)+" wks (wave "+b.w+")</title></rect>"});
+ document.getElementById("gt").innerHTML=svg+"</svg>";
+ var ed=new Date(sd.getTime()+end*7*864e5),f=function(n){return "SAR "+Math.round(n).toLocaleString("en-US")};
+ document.getElementById("kp").innerHTML='<div class="kpi"><b>'+Math.ceil(end)+' wks</b><span>Duration</span></div><div class="kpi"><b>'+(bars.length?ed.toISOString().slice(0,10):"-")+'</b><span>Finish</span></div><div class="kpi"><b>'+f(cost)+'</b><span>Effort cost</span></div><div class="kpi"><b>'+A.length+'</b><span>Applications</span></div>';
+ var hm='<table class="t"><tr><th></th><th>Small (≤4)</th><th>Medium (5–10)</th><th>Large (11+)</th></tr>';[3,2,1].forEach(function(r){hm+="<tr><th>"+RK[r]+" risk</th>"+[[0,4],[5,10],[11,999]].map(function(b){var n=A.filter(function(a){return a.r===r&&a.e>=b[0]&&a.e<=b[1]}).length;return '<td style="text-align:center;background:'+(n?WC[r]:"transparent")+(n?"33":"")+'">'+(n||"·")+"</td>"}).join("")+"</tr>"});document.getElementById("hm").innerHTML=hm+"</table>";
+ var hi=A.filter(function(a){return a.r===3}).length,ins=[];if(T<2)ins.push("A single team makes the timeline long. Try 2–3 teams.");if(hi>A.length/2)ins.push("More than half the portfolio is high risk: invest in the landing zone and runbooks first.");ins.push("Wave 1 (low risk) builds confidence and exposes issues early; waves 2–3 follow after a one-week stabilisation gap.");ins.push("Adding one team typically shortens wave duration but raises coordination risk.");
+ document.getElementById("in").innerHTML="<ul>"+ins.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>";
+ window.__md="# Migration Wave Plan\n\nTeams: "+T+" · Contingency: "+Math.round((ct-1)*100)+"%\n\nDuration: "+Math.ceil(end)+" weeks · Finish: "+(bars.length?ed.toISOString().slice(0,10):"-")+" · Effort cost: "+f(cost)+"\n\n| Application | Effort (pw) | Risk | Wave |\n|---|---|---|---|\n"+A.map(function(a){return "| "+a.n+" | "+a.e+" | "+RK[a.r]+" | "+a.r+" |"}).join("\n")+"\n\n> Indicative planning model with editable assumptions."}
+document.addEventListener("input",function(e){var t=e.target;if(t.dataset.f){var a=A[+t.dataset.i];a[t.dataset.f]=t.dataset.f==="n"?t.value:+t.value;if(t.dataset.f!=="n")calc();else calc()}else if(["tm","ct","rt","sd"].indexOf(t.id)>=0)calc()});
+document.addEventListener("change",function(e){if(e.target.dataset.f==="r")calc()});
+document.addEventListener("click",function(e){var d=e.target.closest("[data-d]");if(d){A.splice(+d.dataset.d,1);rows()}});
+document.getElementById("add").onclick=function(){A.push({n:"New application",e:4,r:2});rows()};
+document.getElementById("smp").onclick=function(){A=[{n:"Intranet portal",e:3,r:1},{n:"File servers",e:4,r:1},{n:"HR portal",e:6,r:2},{n:"Student information system",e:14,r:3},{n:"Email gateway",e:5,r:2},{n:"E-learning platform",e:8,r:2},{n:"Finance ERP",e:16,r:3},{n:"Reporting (legacy)",e:2,r:1}];rows()};
+MD.exportBar("#exp",function(){return "wave-plan"},function(){return "Migration Wave Plan"},function(){return window.__md});document.getElementById("smp").click();
+</script>
+</body>
+</html>

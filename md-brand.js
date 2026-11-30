@@ -12,7 +12,7 @@
     "tco-calculator.html": ["optimise", "eco"], "roi-estimator.html": ["optimise", "eco"], "cost-compare.html": ["optimise", "eco"], "bill-shock.html": ["optimise", "eco"],
     "proposal-sow.html": ["optimise", "eco"], "case-study-builder.html": ["optimise", "eco"],
     "aws-roadmap.html": ["enable", "soc"], "certificate.html": ["enable", "soc"], "scenario-game.html": ["enable", "soc"], "cloud-brief.html": ["enable", "soc"],
-    "insights.html": ["enable", "soc"], "toolkits.html": ["enable", "nat"], "cloud-advisory.html": ["assess", "nat"], "framework.html": ["assess", "nat"], "work-with-me.html": ["govern", "nat"]
+    "insights.html": ["enable", "soc"], "toolkits.html": ["enable", "nat"], "cloud-advisory.html": ["assess", "nat"], "framework.html": ["assess", "nat"], "cloud-city.html": ["assess", "eco"], "architecture-builder.html": ["design", "eco"], "before-after.html": ["design", "eco"], "health-report.html": ["govern", "nat"], "wave-simulator.html": ["design", "eco"], "exec-dashboard.html": ["govern", "nat"], "policy-pack.html": ["design", "nat"], "store.html": ["enable", "eco"], "work-with-me.html": ["govern", "nat"]
   };
   function file(u) { return (u || location.pathname).split("?")[0].split("#")[0].split("/").pop() || "index.html"; }
   function logo(size) {

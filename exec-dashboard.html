@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="theme-init.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Executive KPI Dashboard Generator — Mohammad Dassen</title>
+<meta name="description" content="Enter your cloud KPIs and targets and get a clean one-page board dashboard with gauges and RAG status. Download as PNG or print to PDF.">
+<meta name="keywords" content="executive dashboard, cloud KPIs, board report">
+<meta name="author" content="Mohammad Dassen">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mohdassen.github.io/aws-consulting-roadmap/exec-dashboard.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohdassen.github.io/aws-consulting-roadmap/exec-dashboard.html">
+<meta property="og:title" content="Executive KPI Dashboard Generator">
+<meta property="og:description" content="Enter your cloud KPIs and targets and get a clean one-page board dashboard with gauges and RAG status. Download as PNG or print to PDF.">
+<meta property="og:image" content="https://mohdassen.github.io/aws-consulting-roadmap/og-preview.png">
+<meta property="og:site_name" content="Mohammad Dassen — AWS Cloud Architect">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Executive KPI Dashboard Generator">
+<meta name="twitter:description" content="Enter your cloud KPIs and targets and get a clean one-page board dashboard with gauges and RAG status. Download as PNG or print to PDF.">
+<meta name="twitter:image" content="https://mohdassen.github.io/aws-consulting-roadmap/og-preview.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "Executive KPI Dashboard Generator",
+ "description": "Enter your cloud KPIs and targets and get a clean one-page board dashboard with gauges and RAG status. Download as PNG or print to PDF.",
+ "url": "https://mohdassen.github.io/aws-consulting-roadmap/exec-dashboard.html",
+ "author": {
+  "@type": "Person",
+  "name": "Mohammad Dassen",
+  "jobTitle": "AWS Cloud Architect & Strategic Consultant",
+  "address": {
+   "@type": "PostalAddress",
+   "addressLocality": "Riyadh",
+   "addressCountry": "SA"
+  },
+  "url": "https://mohdassen.github.io/aws-consulting-roadmap/"
+ }
+}
+</script>
+<link rel="stylesheet" href="tools.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="back-bar"><a href="index.html" id="back-link">← Back to Home</a><span class="site-id">Mohammad Dassen · AWS Cloud Advisory</span></div>
+<div class="hero"><span class="tag">Report · Dashboard</span><h1>Executive KPI Dashboard Generator</h1><p>Enter KPIs and targets. Get a board-ready one-page dashboard.</p></div>
+<div class="wrap">
+<div class="card no-print"><h2>1 · Your KPIs</h2><div class="grid2"><div><label>Dashboard title</label><input id="tt" value="Cloud Programme Dashboard"></div><div><label>Organisation / period</label><input id="og" value="Your Organisation · Q4"></div></div>
+<table class="t" style="margin-top:10px"><thead><tr><th>KPI</th><th>Actual</th><th>Target</th><th>Unit</th><th>Lower is better</th><th></th></tr></thead><tbody id="rows"></tbody></table><div class="bar"><button class="btn" id="add">＋ KPI</button><button class="btn" id="smp">Load sample</button></div></div>
+<div class="card"><div id="db"></div><div class="bar no-print" style="margin-top:10px"><button class="btn" id="png">🖼 Download PNG</button><button class="btn" id="pr">🖨 PDF / Print</button></div></div>
+</div>
+<footer>📊 Executive KPI Dashboard Generator · <span>Mohammad Dassen</span> · AWS Cloud Advisory · Riyadh, Saudi Arabia</footer>
+<script src="md-core.js"></script>
+<script>
+var K=[];
+function esc(s){return String(s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function rows(){document.getElementById("rows").innerHTML=K.map(function(k,i){return '<tr><td><input data-f="n" data-i="'+i+'" value="'+esc(k.n)+'"></td><td><input type="number" data-f="a" data-i="'+i+'" value="'+k.a+'" style="width:90px"></td><td><input type="number" data-f="t" data-i="'+i+'" value="'+k.t+'" style="width:90px"></td><td><input data-f="u" data-i="'+i+'" value="'+esc(k.u)+'" style="width:70px"></td><td style="text-align:center"><input type="checkbox" data-f="l" data-i="'+i+'" '+(k.l?"checked":"")+' style="width:auto"></td><td><button class="btn sm danger" data-d="'+i+'">✕</button></td></tr>'}).join("");draw()}
+function att(k){if(!k.t)return 0;return k.l?(k.a?Math.min(150,k.t/k.a*100):150):Math.min(150,k.a/k.t*100)}
+function draw(){var n=K.length,cols=3,rowsN=Math.ceil(n/cols)||1,W=900,H=160+rowsN*170,g=0,a=0,r=0,s="";
+ K.forEach(function(k){var p=att(k);if(p>=100)g++;else if(p>=85)a++;else r++});
+ s+='<svg id="dsvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+" "+H+'" width="100%" style="border-radius:12px;display:block"><rect width="'+W+'" height="'+H+'" fill="#0f1524"/><text x="30" y="46" fill="#e5b04a" font-family="sans-serif" font-size="12" font-weight="800" letter-spacing="2">EXECUTIVE DASHBOARD</text><text x="30" y="78" fill="#fff" font-family="Georgia,serif" font-size="28" font-weight="700">'+esc(document.getElementById("tt").value)+'</text><text x="30" y="100" fill="#9aa6bd" font-family="sans-serif" font-size="13">'+esc(document.getElementById("og").value)+'</text>';
+ s+='<g font-family="sans-serif" font-size="13" font-weight="700"><circle cx="640" cy="68" r="7" fill="#3ecf9a"/><text x="654" y="73" fill="#fff">'+g+' on target</text><circle cx="750" cy="68" r="7" fill="#f0b45a"/><text x="764" y="73" fill="#fff">'+a+' watch</text><circle cx="640" cy="94" r="7" fill="#f27d7d"/><text x="654" y="99" fill="#fff">'+r+' off track</text></g>';
+ K.forEach(function(k,i){var cx=30+(i%cols)*290,cy=125+Math.floor(i/cols)*170,p=att(k),c=p>=100?"#3ecf9a":p>=85?"#f0b45a":"#f27d7d",m=Math.min(p,100)/100,ang=Math.PI*m,R=50,x0=cx+130-R,x1=cx+130+R*Math.cos(Math.PI-ang)*-1;
+  var ex=cx+130-R*Math.cos(ang),ey=cy+95-R*Math.sin(ang);
+  s+='<rect x="'+cx+'" y="'+cy+'" width="270" height="155" rx="12" fill="#1a2238"/><text x="'+(cx+16)+'" y="'+(cy+26)+'" fill="#cfd6e6" font-family="sans-serif" font-size="13" font-weight="600">'+esc(k.n.length>34?k.n.slice(0,33)+"…":k.n)+'</text>'+
+   '<path d="M'+(cx+130-R)+" "+(cy+95)+" A"+R+" "+R+" 0 0 1 "+(cx+130+R)+" "+(cy+95)+'" fill="none" stroke="#2b3556" stroke-width="12" stroke-linecap="round"/>'+(m>0?'<path d="M'+(cx+130-R)+" "+(cy+95)+" A"+R+" "+R+" 0 0 1 "+ex.toFixed(1)+" "+ey.toFixed(1)+'" fill="none" stroke="'+c+'" stroke-width="12" stroke-linecap="round"/>':"")+
+   '<text x="'+(cx+130)+'" y="'+(cy+92)+'" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-size="26" font-weight="700">'+esc(k.a)+'<tspan font-size="13" fill="#9aa6bd"> '+esc(k.u)+'</tspan></text><text x="'+(cx+130)+'" y="'+(cy+125)+'" text-anchor="middle" fill="#9aa6bd" font-family="sans-serif" font-size="12">Target '+(k.l?"≤ ":"≥ ")+esc(k.t)+" "+esc(k.u)+'</text><text x="'+(cx+130)+'" y="'+(cy+144)+'" text-anchor="middle" fill="'+c+'" font-family="sans-serif" font-size="12" font-weight="700">'+Math.round(p)+"% of target</text>"});
+ s+='<text x="30" y="'+(H-14)+'" fill="#667394" font-family="sans-serif" font-size="11">Prepared with the Dassen ADGO Framework · mohdassen.github.io/aws-consulting-roadmap · indicative figures supplied by the organisation</text></svg>';
+ document.getElementById("db").innerHTML=s}
+document.addEventListener("input",function(e){var t=e.target;if(t.dataset.f){var k=K[+t.dataset.i],f=t.dataset.f;k[f]=f==="l"?t.checked:(f==="a"||f==="t")?+t.value:t.value;draw()}else if(t.id==="tt"||t.id==="og")draw()});
+document.addEventListener("change",function(e){if(e.target.dataset.f==="l"){K[+e.target.dataset.i].l=e.target.checked;draw()}});
+document.addEventListener("click",function(e){var d=e.target.closest("[data-d]");if(d){K.splice(+d.dataset.d,1);rows()}});
+document.getElementById("add").onclick=function(){K.push({n:"New KPI",a:0,t:100,u:"%",l:false});rows()};
+document.getElementById("smp").onclick=function(){K=[{n:"Workloads migrated per quarter",a:9,t:12,u:"",l:false},{n:"Tagging coverage of resources",a:88,t:95,u:"%",l:false},{n:"Time to provision a compliant environment",a:4,t:3,u:"days",l:true},{n:"Cloud spend vs budget",a:96,t:100,u:"%",l:true},{n:"Security Hub score",a:82,t:85,u:"%",l:false},{n:"DR tests passed",a:100,t:100,u:"%",l:false}];rows()};
+document.getElementById("pr").onclick=function(){window.print()};
+document.getElementById("png").onclick=function(){var sv=document.getElementById("dsvg"),vb=sv.viewBox.baseVal,x=new XMLSerializer().serializeToString(sv),img=new Image();img.onload=function(){var c=document.createElement("canvas");c.width=vb.width*2;c.height=vb.height*2;var g=c.getContext("2d");g.scale(2,2);g.drawImage(img,0,0,vb.width,vb.height);var a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="executive-dashboard.png";a.click()};img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(x)};
+document.getElementById("smp").click();
+</script>
+</body>
+</html>

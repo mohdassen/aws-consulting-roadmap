@@ -33,7 +33,7 @@ footer,.site-footer{color:var(--muted)}
 /* theme toggle */
 .md-theme{position:fixed;right:18px;bottom:18px;z-index:9998;width:42px;height:42px;border-radius:50%;border:1px solid var(--border2);background:var(--surface);color:var(--text);box-shadow:var(--shadow);cursor:pointer;font-size:18px;display:grid;place-items:center;transition:transform .15s}
 .md-theme:hover{transform:scale(1.07)}
-@media print{.md-theme{display:none}html[data-theme]{--bg:#fff}}
+@media print{.md-theme,.md-lang{display:none}html[data-theme]{--bg:#fff}}
 
 .md-lang{right:68px;font-size:14px;font-weight:800;font-family:'Segoe UI',Tahoma,sans-serif}
 [dir="rtl"] .md-lang{right:68px}
@@ -57,3 +57,14 @@ html[lang="ar"] .eyebrow,html[lang="ar"] .sec-eye{font-size:.85rem}
 .md-logo{display:inline-flex;vertical-align:middle;margin-inline-end:4px}.md-logo svg,.md-logo-lg svg{display:block;border-radius:7px}
 .md-logo-lg{display:inline-flex}
 html[lang="ar"] .md-ph,html[lang="ar"] .md-v{letter-spacing:0}
+
+/* mobile safety: wide tables scroll inside cards, grids with inline column counts collapse */
+@media(max-width:700px){
+ table.t{display:block;overflow-x:auto;max-width:100%}
+ .card{min-width:0;overflow-x:auto}
+ .grid2,.grid3,.card .grid2{grid-template-columns:1fr!important}
+ input,select,textarea{max-width:100%;min-width:0;box-sizing:border-box}
+ .grid2>*,.grid3>*{min-width:0}
+ input[type=date]{width:100%}
+}
+@media(max-width:700px){html,body{overflow-x:hidden}}

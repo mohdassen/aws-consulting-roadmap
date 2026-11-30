@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script src="theme-init.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Templates, Reports & Programmes — Mohammad Dassen</title>
+<meta name="description" content="Free sample templates plus upcoming paid packs: governance templates, personalised reports, a cohort programme and a governance retainer.">
+<meta name="keywords" content="cloud governance templates, SOW template, RACI template, cloud course Arabic">
+<meta name="author" content="Mohammad Dassen">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mohdassen.github.io/aws-consulting-roadmap/store.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mohdassen.github.io/aws-consulting-roadmap/store.html">
+<meta property="og:title" content="Templates, Reports & Programmes">
+<meta property="og:description" content="Free sample templates plus upcoming paid packs: governance templates, personalised reports, a cohort programme and a governance retainer.">
+<meta property="og:image" content="https://mohdassen.github.io/aws-consulting-roadmap/og-preview.png">
+<meta property="og:site_name" content="Mohammad Dassen — AWS Cloud Architect">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Templates, Reports & Programmes">
+<meta name="twitter:description" content="Free sample templates plus upcoming paid packs: governance templates, personalised reports, a cohort programme and a governance retainer.">
+<meta name="twitter:image" content="https://mohdassen.github.io/aws-consulting-roadmap/og-preview.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "Templates, Reports & Programmes",
+ "description": "Free sample templates plus upcoming paid packs: governance templates, personalised reports, a cohort programme and a governance retainer.",
+ "url": "https://mohdassen.github.io/aws-consulting-roadmap/store.html",
+ "author": {
+  "@type": "Person",
+  "name": "Mohammad Dassen",
+  "jobTitle": "AWS Cloud Architect & Strategic Consultant",
+  "address": {
+   "@type": "PostalAddress",
+   "addressLocality": "Riyadh",
+   "addressCountry": "SA"
+  },
+  "url": "https://mohdassen.github.io/aws-consulting-roadmap/"
+ }
+}
+</script>
+<link rel="stylesheet" href="tools.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="back-bar"><a href="index.html" id="back-link">← Back to Home</a><span class="site-id">Mohammad Dassen · AWS Cloud Advisory</span></div>
+<div class="hero"><span class="tag">Resources</span><h1>Templates, Reports & Programmes</h1><p>Start with the free samples. Join the waitlist for the full packs, programme and retainer.</p></div>
+<div class="wrap">
+<div class="card"><h2>Free samples</h2><p class="sub">Real, usable starting points. Download, adapt, use.</p><div class="bar"><button class="btn" data-s="raci">⬇ RACI template</button><button class="btn" data-s="policy">⬇ Cloud policy skeleton</button><button class="btn" data-s="sow">⬇ SOW outline</button></div></div>
+<div id="prods"></div>
+<div class="card" id="wl" style="display:none"><h2 id="wlt">Join the waitlist</h2><div class="grid2"><div><label>Name</label><input id="wn"></div><div><label>Email</label><input id="we" type="email"></div></div><input id="wh" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none"><div class="bar"><button class="btn" id="wg">Join the waitlist →</button></div><p class="sub" id="ws"></p></div>
+</div>
+<footer>🛍️ Templates, Reports & Programmes · <span>Mohammad Dassen</span> · AWS Cloud Advisory · Riyadh, Saudi Arabia</footer>
+<script src="md-core.js"></script>
+<script>
+var S={raci:["raci-template.md","# RACI template: cloud governance\n\n| Activity | CCoE lead | Security | FinOps | App owner | Sponsor |\n|---|---|---|---|---|---|\n| Approve cloud policy | R | C | C | I | A |\n| Landing zone changes | A | C | I | I | I |\n| Guardrail (SCP) change | C | R | I | I | A |\n| Budget and tagging policy | C | I | R | C | A |\n| Application onboarding | C | C | C | R | A |\n| Incident response | C | R | I | C | A |\n\nR = Responsible · A = Accountable · C = Consulted · I = Informed\n"],
+ policy:["cloud-policy-skeleton.md","# Cloud security policy skeleton\n\n1. Purpose and scope\n2. Roles and responsibilities\n3. Account structure and landing zone\n4. Identity and access (MFA, least privilege, break-glass)\n5. Data classification and residency\n6. Encryption and key management\n7. Logging, monitoring and retention\n8. Backup, DR and testing (RTO/RPO)\n9. Third-party and provider due diligence\n10. Exceptions, review cycle and ownership\n\n> Adapt to your regulator requirements (NCA ECC/CCC, PDPL, sector rules).\n"],
+ sow:["sow-outline.md","# Statement of work outline\n\n1. Background and objectives\n2. Scope (in / out)\n3. Deliverables and acceptance criteria\n4. Approach and milestones\n5. Team and cadence\n6. Client responsibilities and decisions required\n7. Assumptions and risks\n8. Fees (SAR, excl. 15% VAT) and payment terms\n9. Confidentiality and data handling\n10. Change control\n"]};
+var P=[["report","📑","Personalised Governance Health Report","The free report plus consultant review, benchmark commentary and a 45-minute roadmap call.","health-report.html"],["templates","📚","Governance Template Packs","Cloud governance, SOW & RACI and migration runbook packs with editable formats.",""],["course","🎓","Cohort: From Engineer to Cloud Advisor","A live programme in Arabic and English on governance, consulting skills and AWS strategy.",""],["retainer","🤝","Cloud Governance Retainer","Monthly office hours, an updated scorecard and priority answers for your cloud team.",""]];
+var cfg=MD.cfg||{},cur="";
+document.getElementById("prods").innerHTML='<div class="grid2">'+P.map(function(p){var pr=(cfg.store||{})[p[0]],pay=(cfg.pay||{})[p[0]];return '<div class="card"><h2>'+p[1]+" "+p[2]+"</h2><p>"+p[3]+'</p><p class="sub"><b>'+(pr?pr:"Pricing announced soon")+'</b></p><div class="bar">'+(pay?'<a class="btn" href="'+pay+'" target="_blank" rel="noopener">Buy now →</a>':'<button class="btn" data-w="'+p[0]+'" data-t="'+p[2]+'">Join the waitlist</button>')+(p[4]?'<a class="btn" href="'+p[4]+'">Try the free version</a>':"")+"</div></div>"}).join("")+"</div>";
+document.addEventListener("click",function(e){var s=e.target.closest("[data-s]");if(s){var f=S[s.dataset.s];MD.download(f[0],f[1],"text/markdown");MD.track("sample-"+s.dataset.s)}var w=e.target.closest("[data-w]");if(w){cur=w.dataset.t;document.getElementById("wl").style.display="block";document.getElementById("wlt").textContent="Join the waitlist: "+cur;document.getElementById("wl").scrollIntoView({behavior:"smooth"})}});
+document.getElementById("wg").onclick=function(){var n=document.getElementById("wn").value.trim(),m=document.getElementById("we").value.trim(),st=document.getElementById("ws");if(!n||!/.+@.+\..+/.test(m)){st.textContent="Please enter your name and a valid email.";return}
+ MD.sendLead({name:n,org:"",role:"",email:m,offer:"Waitlist: "+cur,note:"",hp:document.getElementById("wh").value}).then(function(r){st.textContent=r.ok?(r.via==="mailto"?"Your email app should open with the request.":"Thank you, you are on the list."):"Could not send. Please email "+cfg.email}) };
+</script>
+</body>
+</html>
